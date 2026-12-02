@@ -7,4 +7,6 @@ export type QuranAyahType = {
   juz_id: number;
   hezb_id: number;
   audio_url: string;
+  /** Plain text without diacritics (what search matches against). */
+  text_arabic?: string;
 };

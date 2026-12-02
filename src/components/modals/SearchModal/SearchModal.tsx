@@ -8,6 +8,10 @@ import { styles } from './styles';
 import { QuranAyahType } from '../../../database/types/quranAyah';
 import { useDebounce } from '../../../hooks/useDebounce';
 import { searchAyats } from '../../../database/searchAyahs';
+import { getAyahWordsText } from '../../../database/getWordsByAyaID';
+import { findSearchWordIds } from '../../../utils/findSearchWordIds';
+import { useAppDispatch } from '../../../store/hooks/storeHooks';
+import { setSearchHighlight } from '../../../store/slices/pageSlice';
 
 type SearchModalProps = {
   visible: boolean;
@@ -19,6 +23,7 @@ const SearchModal = ({ visible, onClose, onSelectPage }: SearchModalProps) => {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<QuranAyahType[]>([]);
   const [loading, setLoading] = useState(false);
+  const dispatch = useAppDispatch();
 
   const debouncedQuery = useDebounce(query, 500);
 
@@ -37,7 +42,25 @@ const SearchModal = ({ visible, onClose, onSelectPage }: SearchModalProps) => {
     fetchResults();
   }, [debouncedQuery]);
 
-  const onAyahClickHandler = (item: QuranAyahType) => {
+  const onAyahClickHandler = async (item: QuranAyahType) => {
+    // Resolve the searched words first so the page can flash them as soon
+    // as it loads; a failure here must never block navigation.
+    try {
+      const words = await getAyahWordsText(item.ayat_id);
+      const wordIds = findSearchWordIds(
+        debouncedQuery,
+        item.text_arabic ?? '',
+        words,
+      );
+      dispatch(
+        setSearchHighlight(
+          wordIds.length ? { pageId: item.page_id, wordIds } : null,
+        ),
+      );
+    } catch {
+      dispatch(setSearchHighlight(null));
+    }
+
     onSelectPage(item.page_id);
     onClose(QuranModalTypes.Search);
     setQuery('');

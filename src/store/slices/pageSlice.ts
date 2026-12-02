@@ -18,7 +18,14 @@ export interface PageState {
   soundColors: SoundColorsType;
   wordFontSize: number;
   isDarkMode: boolean;
+  /** Words to flash once the page they are on has loaded (from search). */
+  searchHighlight: SearchHighlight | null;
 }
+
+export type SearchHighlight = {
+  pageId: number;
+  wordIds: number[];
+};
 
 const initialState: PageState = {
   currentPage: isRtl ? 604 : 1,
@@ -29,6 +36,7 @@ const initialState: PageState = {
   },
   wordFontSize: 5.3,
   isDarkMode: false,
+  searchHighlight: null,
 };
 
 export const pageSlice = createSlice({
@@ -50,6 +58,12 @@ export const pageSlice = createSlice({
     setIsDarkMode: (state, action: PayloadAction<boolean>) => {
       state.isDarkMode = action.payload;
     },
+    setSearchHighlight: (
+      state,
+      action: PayloadAction<SearchHighlight | null>,
+    ) => {
+      state.searchHighlight = action.payload;
+    },
   },
 });
 
@@ -59,6 +73,7 @@ export const {
   setSoundColors,
   setWordFontSize,
   setIsDarkMode,
+  setSearchHighlight,
 } = pageSlice.actions;
 
 export default pageSlice.reducer;

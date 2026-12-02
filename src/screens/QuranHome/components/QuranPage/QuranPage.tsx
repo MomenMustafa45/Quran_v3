@@ -6,6 +6,7 @@ import { QuranPageData } from '../../../../database/types/quranPageData';
 import {
   applyAppearanceScript,
   buildPageHTML,
+  flashSearchWordsScript,
   PageAppearance,
 } from '../../../../utils/buildPageHTML';
 import useQuranPageActions from '../../hooks/useQuranPageActions';
@@ -13,7 +14,11 @@ import { COLORS } from '../../../../constants/colors';
 import AppText from '../../../../components/AppText/AppText';
 import { styles } from './styles';
 import { View } from 'react-native';
-import { useAppSelector } from '../../../../store/hooks/storeHooks';
+import {
+  useAppDispatch,
+  useAppSelector,
+} from '../../../../store/hooks/storeHooks';
+import { setSearchHighlight } from '../../../../store/slices/pageSlice';
 import { loadFont } from '../../../../utils/loadFont';
 
 type QuranPageProps = {
@@ -52,6 +57,7 @@ const QuranPage = ({
   });
   const wordFontSize = useAppSelector(state => state.page.wordFontSize);
   const isDarkMode = useAppSelector(state => state.page.isDarkMode);
+  const dispatch = useAppDispatch();
 
   const appearance = useMemo<PageAppearance>(
     () => ({ wordFontSize, isDarkMode, isPortrait }),
@@ -114,6 +120,22 @@ const QuranPage = ({
     applyAppearance(appearanceRef.current);
   }, [applyAppearance]);
 
+  // Search result on this page: flash its words once the document is ready.
+  const searchHighlight = useAppSelector(state =>
+    state.page.searchHighlight?.pageId === pageId
+      ? state.page.searchHighlight
+      : null,
+  );
+  const [isDocumentReady, setIsDocumentReady] = useState(false);
+
+  useEffect(() => {
+    if (!isDocumentReady || !searchHighlight) return;
+    webViewRef.current?.injectJavaScript(
+      flashSearchWordsScript(searchHighlight.wordIds),
+    );
+    dispatch(setSearchHighlight(null));
+  }, [isDocumentReady, searchHighlight, webViewRef, dispatch]);
+
   const handleWebViewMessage = useCallback(
     (event: WebViewMessageEvent) => {
       try {
@@ -121,7 +143,12 @@ const QuranPage = ({
           audio?: string;
           word?: string;
           aya?: number | string;
+          ready?: boolean;
         };
+        if (parsed.ready) {
+          setIsDocumentReady(true);
+          return;
+        }
         if (!parsed.audio || !parsed.word || parsed.aya === undefined) {
           return;
         }

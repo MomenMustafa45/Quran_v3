@@ -15,9 +15,37 @@ const WORD_CLICK_DELEGATION_SCRIPT = `
     if (!payload) return;
     window.ReactNativeWebView.postMessage(decodeURIComponent(payload));
   });
+
+  // Briefly flashes the words a search led to, then removes the class so
+  // the words look exactly as before.
+  window.flashSearchWords = function (ids) {
+    ids.forEach(function (id) {
+      var el = document.getElementById(String(id));
+      if (!el) return;
+      el.classList.remove('search-flash');
+      void el.offsetWidth; // restart the animation if it is already running
+      el.classList.add('search-flash');
+      el.addEventListener('animationend', function onEnd() {
+        el.removeEventListener('animationend', onEnd);
+        el.classList.remove('search-flash');
+      });
+    });
+  };
+
+  // Lets React Native know this document (not the empty placeholder) is
+  // loaded, so scripts that touch the words can be injected safely.
+  if (window.ReactNativeWebView) {
+    window.ReactNativeWebView.postMessage(JSON.stringify({ ready: true }));
+  }
 })();
 </script>
 `;
+
+/** Script that flashes the given words in a loaded page. */
+export const flashSearchWordsScript = (wordIds: number[]): string =>
+  `window.flashSearchWords && window.flashSearchWords(${JSON.stringify(
+    wordIds,
+  )}); true;`;
 
 /**
  * Visual settings that can change after a page is loaded. They are applied
@@ -123,6 +151,19 @@ export const buildPageHTML = ({
             white-space: nowrap;
             font-weight:bold;
             color: var(--text-color);
+          }
+          .word.search-flash {
+            border-radius: 6px;
+            -webkit-animation: searchFlash 1.8s ease-in-out 0.3s both;
+            animation: searchFlash 1.8s ease-in-out 0.3s both;
+          }
+          @-webkit-keyframes searchFlash {
+            0%, 100% { background-color: transparent; }
+            20%, 65% { background-color: ${COLORS.goldAccent}99; }
+          }
+          @keyframes searchFlash {
+            0%, 100% { background-color: transparent; }
+            20%, 65% { background-color: ${COLORS.goldAccent}99; }
           }
             .surah_title{
             display: flex;
