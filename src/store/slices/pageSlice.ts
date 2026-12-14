@@ -49,7 +49,10 @@ export const pageSlice = createSlice({
     setSoundType: (state, action: PayloadAction<SoundType>) => {
       state.soundType = action.payload;
     },
-    setSoundColors: (state, action: PayloadAction<SoundColorsType>) => {
+    setSoundColors: (
+      state,
+      action: PayloadAction<Partial<SoundColorsType>>,
+    ) => {
       state.soundColors = { ...state.soundColors, ...action.payload };
     },
     setWordFontSize: (state, action: PayloadAction<number>) => {

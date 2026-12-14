@@ -9,13 +9,14 @@ import useQuranModals, { QuranModalTypes } from './hooks/useQuranModals';
 import SurasModal from '../../components/modals/SurasModal/SurasModal';
 import JuzModal from '../../components/modals/JuzModal/JuzModal';
 import SearchModal from '../../components/modals/SearchModal/SearchModal';
-import SettingsModal from '../../components/modals/SettingsModal/SettingsModal';
 import useHomeInitialActions from './hooks/useHomeInitialActions';
 import { useAppSelector } from '../../store/hooks/storeHooks';
 import { COLORS } from '../../constants/colors';
 import LandScapeBtn from './components/LandScapeBtn/LandScapeBtn';
 import { QURAN_PAGE_IDS } from '../../constants/quranPages';
 import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { AppStackParamList } from '../../navigation';
 import { getAnalytics, logEvent } from '@react-native-firebase/analytics';
 import {
   getCrashlytics,
@@ -29,7 +30,8 @@ const crashlytics = getCrashlytics();
 
 const QuranHome = () => {
   const isDarkMode = useAppSelector(state => state.page.isDarkMode);
-  const navigation = useNavigation();
+  const navigation =
+    useNavigation<NativeStackNavigationProp<AppStackParamList>>();
 
   // Track screen view every time this screen is focused
   useEffect(() => {
@@ -57,15 +59,8 @@ const QuranHome = () => {
     isPortrait,
   } = useQuranHomeActions();
 
-  const {
-    pageModal,
-    hideModal,
-    juzModal,
-    searchModal,
-    settingsModal,
-    showModal,
-    surasModal,
-  } = useQuranModals();
+  const { pageModal, hideModal, juzModal, searchModal, showModal, surasModal } =
+    useQuranModals();
 
   const { juzs, suras } = useHomeInitialActions({ scrollToIndex });
 
@@ -92,6 +87,13 @@ const QuranHome = () => {
     [showModal],
   );
 
+  // Settings is a screen on the stack: this screen (and the reader's page)
+  // stays mounted underneath, so going back returns to the same page.
+  const handleOpenSettings = useCallback(() => {
+    logEvent(analytics, 'settings_opened');
+    navigation.navigate('Settings');
+  }, [navigation]);
+
   const renderItem = useCallback(
     ({ item }: { item: number }) => (
       <QuranPage
@@ -116,6 +118,7 @@ const QuranHome = () => {
         juzs={juzs}
         suras={suras}
         showModal={handleShowModal}
+        onOpenSettings={handleOpenSettings}
         isLandscape={!isPortrait}
       />
 
@@ -175,7 +178,6 @@ const QuranHome = () => {
         onSelectPage={scrollToIndex}
         visible={searchModal}
       />
-      <SettingsModal visible={settingsModal} onClose={hideModal} />
     </View>
   );
 };

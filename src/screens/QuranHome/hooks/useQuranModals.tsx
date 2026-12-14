@@ -2,7 +2,6 @@ import { useState, useCallback } from 'react';
 
 export enum QuranModalTypes {
   Page = 'pageModal',
-  Settings = 'settingsModal',
   Suras = 'surasModal',
   Juz = 'juzModal',
   Search = 'searchModal',
@@ -12,7 +11,6 @@ type ModalVisibility = Record<QuranModalTypes, boolean>;
 const useQuranModals = () => {
   const [visibleModals, setVisibleModals] = useState<ModalVisibility>({
     [QuranModalTypes.Page]: false,
-    [QuranModalTypes.Settings]: false,
     [QuranModalTypes.Suras]: false,
     [QuranModalTypes.Juz]: false,
     [QuranModalTypes.Search]: false,
@@ -29,7 +27,6 @@ const useQuranModals = () => {
   const hideAllModals = useCallback(() => {
     setVisibleModals({
       pageModal: false,
-      settingsModal: false,
       surasModal: false,
       juzModal: false,
       searchModal: false,

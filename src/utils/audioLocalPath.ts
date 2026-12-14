@@ -1,15 +1,16 @@
-import { DocumentDirectoryPath, exists } from '@dr.pogodin/react-native-fs';
+import { DocumentDirectoryPath } from '@dr.pogodin/react-native-fs';
+import { rnfsAdapter } from '../services/downloads/rnfsAdapter';
 
 export type LocalAudioKind = 'word' | 'ayah';
 
-/** downloadPageAudios saves each file under its URL's last path segment. */
+/** The download service saves each file under its URL's last path segment. */
 function getDownloadedAudioFileName(audioUrl: string): string | null {
   const fileName = audioUrl.split('/').pop();
   return fileName || null;
 }
 
 // Word audio is ".../wbw/SSS_AAA_WWW.mp3" (surah_ayah_word); the matching
-// ayah recitation is saved by downloadPageAudios as "SSSAAA.mp3".
+// ayah recitation is saved as "SSSAAA.mp3".
 const WORD_AUDIO_FILE_PATTERN = /^(\d{3})_(\d{3})_\d+\.mp3$/;
 
 /**
@@ -41,7 +42,10 @@ function resolveTargetFileName(
 
 export type ResolvedLocalAudio = {
   path: string;
-  /** Whether the file is already on disk (callers can skip their own check). */
+  /**
+   * Whether a non-empty file is already on disk. Older versions could leave
+   * empty files behind; those count as missing so they get downloaded again.
+   */
   exists: boolean;
 };
 
@@ -55,5 +59,6 @@ export async function resolvePlayableLocalAudioPath(
   }
 
   const path = `${DocumentDirectoryPath}/${fileName}`;
-  return { path, exists: await exists(path) };
+  const size = await rnfsAdapter.fileSize(path).catch(() => null);
+  return { path, exists: !!size && size > 0 };
 }

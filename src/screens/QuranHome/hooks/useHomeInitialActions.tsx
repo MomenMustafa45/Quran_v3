@@ -7,6 +7,7 @@ import {
 } from '../../../../storage';
 import {
   setIsDarkMode,
+  setSoundColors,
   setWordFontSize,
 } from '../../../store/slices/pageSlice';
 import { useAppDispatch } from '../../../store/hooks/storeHooks';
@@ -16,6 +17,7 @@ import BootSplash from 'react-native-bootsplash';
 import { getSuras } from '../../../database/getSuras';
 import { getJuzs } from '../../../database/getJuzs';
 import { cleanupLegacyFontCopies } from '../../../utils/loadFont';
+import { startAudioDownloads } from '../../../services/downloads';
 
 type UseHomeInitialActionsProps = {
   scrollToIndex: (pageNumber: number) => void;
@@ -35,7 +37,7 @@ const useHomeInitialActions = ({
   }, [scrollToIndex]);
 
   const getSavedPageSettings = useCallback(() => {
-    // Font size is written as a string ("16.0") by SettingsModal.
+    // Font size is written as a string ("16.0") by the Settings screen.
     const fontSizeWord = Number(getStringItem(STORAGE_KEYS.WORD_FONT_SIZE));
     const isDarkMode = getBooleanItem(STORAGE_KEYS.IS_DARK_MODE);
     if (Number.isFinite(fontSizeWord) && fontSizeWord > 0) {
@@ -43,6 +45,19 @@ const useHomeInitialActions = ({
     }
     if (isDarkMode !== undefined) {
       dispatch(setIsDarkMode(isDarkMode));
+    }
+    // Highlight colors chosen in Settings (saved by AppColorPick). This used
+    // to run when the always-mounted SettingsModal mounted; Settings is now a
+    // screen that may never open, so restore them at startup.
+    const wordTextColor = getStringItem(STORAGE_KEYS.LISTEN_WORD_COLOR);
+    const wordBgColor = getStringItem(STORAGE_KEYS.LISTEN_WORD_BG_COLOR);
+    if (wordTextColor || wordBgColor) {
+      dispatch(
+        setSoundColors({
+          ...(wordTextColor ? { wordTextColor } : {}),
+          ...(wordBgColor ? { wordBgColor } : {}),
+        }),
+      );
     }
   }, [dispatch]);
 
@@ -78,6 +93,12 @@ const useHomeInitialActions = ({
   useEffect(() => {
     getSavedPaged();
   }, [getSavedPaged]);
+
+  // Reconciles old downloads (first launch of this version only) and resumes
+  // a saved queue. Waits a few seconds itself, after the first page renders.
+  useEffect(() => {
+    startAudioDownloads();
+  }, []);
 
   return { suras, juzs };
 };

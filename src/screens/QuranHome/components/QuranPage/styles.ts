@@ -1,5 +1,4 @@
 import { StyleSheet } from 'react-native';
-import { fontSizes } from '../../../../constants/desingSystem';
 
 export const styles = StyleSheet.create({
   pageParent: {
@@ -22,6 +21,4 @@ export const styles = StyleSheet.create({
   content: {
     padding: 8,
   },
-  progressBar: { width: '100%' },
-  progressText: { textAlign: 'center', fontSize: fontSizes.xs },
 });

@@ -3,6 +3,8 @@ import { Platform } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import QuranHome from '../screens/QuranHome/QuranHome';
+import SettingsScreen from '../screens/Settings/SettingsScreen';
+import DownloadsScreen from '../screens/Downloads/DownloadsScreen';
 import {
   getCrashlytics,
   log,
@@ -12,6 +14,8 @@ import {
 
 export type AppStackParamList = {
   QuranHome: undefined;
+  Settings: undefined;
+  Downloads: undefined;
 };
 
 // Native stack: uses platform navigation primitives via react-native-screens,
@@ -43,6 +47,8 @@ const AppContainer = () => {
     <NavigationContainer>
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="QuranHome" component={QuranHome} />
+        <Stack.Screen name="Settings" component={SettingsScreen} />
+        <Stack.Screen name="Downloads" component={DownloadsScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

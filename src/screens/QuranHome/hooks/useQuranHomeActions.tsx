@@ -57,20 +57,15 @@ const useQuranHomeActions = () => {
 
   /** Play sound and attach cleanup callback */
   const playSound = useCallback(
-    (
-      filePath: string,
-      onFinished?: () => void,
-      onStop?: () => void,
-    ) => {
+    (filePath: string, onFinished?: () => void, onStop?: () => void) => {
       stopCurrentSound();
 
       const sound = new Sound(filePath, '', error => {
         if (error) {
           Toast.show({
             type: 'error',
-            text1: 'Failed to load sound',
-            text2:
-              error.message || 'Something went wrong while loading the sound.',
+            text1: 'تعذّر تشغيل الصوت',
+            text2: 'حاول مرة أخرى.',
             position: 'bottom',
           });
           console.error('Failed to load sound', error);
