@@ -7,4 +7,5 @@ export const STORAGE_KEYS = {
   WORD_FONT_SIZE: 'wordFontSize',
   IS_DARK_MODE: 'isDarkMode',
   LEGACY_FONTS_CLEANED: 'legacyFontsCleaned',
+  FAVORITE_PAGES: 'favoritePages',
 };

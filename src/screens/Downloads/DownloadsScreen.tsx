@@ -33,7 +33,7 @@ import {
 } from '../../utils/downloadFormat';
 import SummaryCard from './components/SummaryCard';
 import ProgressPanel from './components/ProgressPanel';
-import SegmentedControl from './components/SegmentedControl';
+import SegmentedControl from '../../components/SegmentedControl/SegmentedControl';
 import SearchField from './components/SearchField';
 import PageCell from './components/PageCell';
 import RangeRow from './components/RangeRow';
