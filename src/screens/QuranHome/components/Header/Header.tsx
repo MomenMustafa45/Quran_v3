@@ -7,9 +7,10 @@ import { useAppSelector } from '../../../../store/hooks/storeHooks';
 import AppButton from '../../../../components/AppButton/AppButton';
 import { QuranModalTypes } from '../../hooks/useQuranModals';
 import { COLORS } from '../../../../constants/colors';
-import { BUTTON_CONFIGS } from './utils/headerBtns';
+import { BUTTON_CONFIGS, HeaderBtnAction } from './utils/headerBtns';
 import useHeaderActions from '../../hooks/useHeaderActions';
 import LandScapeHeader from '../LandScapeHeader/LandScapeHeader';
+import DownloadActivityLine from '../../../../components/DownloadActivityLine/DownloadActivityLine';
 
 export const soundTypeWord = {
   page: 'صفحة',
@@ -21,10 +22,17 @@ type HeaderProps = {
   suras: QuranSuraType[];
   juzs: QuranJuzType[];
   showModal: (key: QuranModalTypes) => void;
+  onOpenSettings: () => void;
   isLandscape: boolean;
 };
 
-const Header = ({ suras, juzs, showModal, isLandscape }: HeaderProps) => {
+const Header = ({
+  suras,
+  juzs,
+  showModal,
+  onOpenSettings,
+  isLandscape,
+}: HeaderProps) => {
   const isDarkMode = useAppSelector(state => state.page.isDarkMode);
   const { juz, sura, soundType, switchSoundTypeHandler, currentPage } =
     useHeaderActions({
@@ -33,14 +41,16 @@ const Header = ({ suras, juzs, showModal, isLandscape }: HeaderProps) => {
     });
 
   const onPressBtnHandler = useCallback(
-    (btnType: QuranModalTypes | null) => {
-      if (btnType) {
-        showModal(btnType);
+    (action: HeaderBtnAction) => {
+      if (action.type === 'modal') {
+        showModal(action.modal);
+      } else if (action.type === 'settings') {
+        onOpenSettings();
       } else {
         switchSoundTypeHandler();
       }
     },
-    [showModal, switchSoundTypeHandler],
+    [showModal, onOpenSettings, switchSoundTypeHandler],
   );
 
   if (isLandscape)
@@ -72,13 +82,14 @@ const Header = ({ suras, juzs, showModal, isLandscape }: HeaderProps) => {
             iconName={btn.iconName}
             iconType={btn.iconType}
             title={btn.getTitle({ currentPage, juz, soundType, sura })}
-            onPress={() => onPressBtnHandler(btn.modalType)}
+            onPress={() => onPressBtnHandler(btn.action)}
             style={{
               backgroundColor: isDarkMode ? COLORS.dark : COLORS.mutedOlive,
             }}
           />
         ))}
       </View>
+      <DownloadActivityLine />
     </View>
   );
 };

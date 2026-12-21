@@ -1,13 +1,17 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef } from 'react';
 import { getWordsByAyaID } from '../../../database/getWordsByAyaID';
-import { resolvePlayableLocalAudioPath } from '../../../utils/audioLocalPath';
-import { downloadPageAudios } from '../../../database/downloadAudios';
+import {
+  LocalAudioKind,
+  resolvePlayableLocalAudioPath,
+} from '../../../utils/audioLocalPath';
 import { WebView } from 'react-native-webview';
 import Toast from 'react-native-toast-message';
 import { useAppSelector } from '../../../store/hooks/storeHooks';
 import { COLORS } from '../../../constants/colors';
 import { getAyahsByPageId } from '../../../database/getAyahsByPageId';
 import { trackPositiveMoment } from '../../../utils/reviewPrompt';
+import { downloadEngine } from '../../../services/downloads';
+import type { EnsureResult } from '../../../services/downloads';
 
 type useQuranPageActionsProps = {
   pageId: number;
@@ -19,20 +23,67 @@ type useQuranPageActionsProps = {
   stopCurrentSound: () => void;
 };
 
+type Tap = { ayaId: number; wordId: string };
+
+// Shared by every page: only the most recent tap may start playback. A tap
+// that is still waiting for its audio when a newer one arrives never plays.
+let latestPlaybackToken = 0;
+const nextPlaybackToken = () => ++latestPlaybackToken;
+const isCurrentPlayback = (token: number) => token === latestPlaybackToken;
+
+const fileNameOf = (path: string) => path.split('/').pop() ?? '';
+
+type Playable = { path: string } | { error: EnsureResult } | null;
+
+/**
+ * Local path of the audio to play, downloading just that one file first
+ * (ahead of any queued downloads) if it is not on disk yet.
+ */
+async function getPlayable(
+  audioUrl: string,
+  kind: LocalAudioKind,
+): Promise<Playable> {
+  const resolved = await resolvePlayableLocalAudioPath(audioUrl, kind);
+  if (!resolved) return null;
+  if (resolved.exists) return { path: resolved.path };
+  const result = await downloadEngine.ensureFile(fileNameOf(resolved.path));
+  return result === 'ok' ? { path: resolved.path } : { error: result };
+}
+
+/** Warms the next ayah while the current one plays (page playback). */
+async function prefetchAudio(audioUrl: string, kind: LocalAudioKind) {
+  const resolved = await resolvePlayableLocalAudioPath(audioUrl, kind);
+  if (resolved && !resolved.exists) {
+    downloadEngine.ensureFile(fileNameOf(resolved.path));
+  }
+}
+
+/** The only message the reader shows: the audio just tapped cannot play. */
+function showPlaybackError(result: EnsureResult) {
+  Toast.show({
+    type: 'error',
+    position: 'bottom',
+    text1: 'تعذّر تشغيل الصوت',
+    text2:
+      result === 'offline'
+        ? 'تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى.'
+        : result === 'diskFull'
+        ? 'لا توجد مساحة تخزين كافية على الجهاز.'
+        : 'هذا المقطع غير متاح الآن. حاول مرة أخرى لاحقًا.',
+  });
+}
+
 const useQuranPageActions = ({
   pageId,
   playSound,
   stopCurrentSound,
 }: useQuranPageActionsProps) => {
-  const [downloadProgress, setDownloadProgress] = useState<number>(0);
   const soundType = useAppSelector(state => state.page.soundType);
   const soundTxtColors = useAppSelector(state => state.page.soundColors);
 
   const webViewRef = useRef<WebView>(null);
-  const isDownloadingRef = useRef(false);
-  const currentSoundRef = useRef<{ ayaId: number; wordId: string } | null>(
-    null,
-  );
+  /** The tap whose highlight is on this page (identity matters). */
+  const currentSoundRef = useRef<Tap | null>(null);
 
   /** Highlight multiple words (ayah) */
   const toggleHighlightAyaHandler = useCallback(
@@ -73,66 +124,58 @@ const useQuranPageActions = ({
     [soundTxtColors.wordBgColor, soundTxtColors.wordTextColor],
   );
 
-  // page audio
-  const playPageAudio = useCallback(async () => {
-    // TODO: Replace with your function to get all ayah IDs for page
-    const ayahsInPage = await getAyahsByPageId(pageId);
+  /** Plays the page's ayahs in order, fetching each one before it plays. */
+  const playPageAudio = useCallback(
+    async (tap: Tap, token: number) => {
+      const ayahsInPage = await getAyahsByPageId(pageId);
+      downloadEngine.prefetchPage(pageId);
 
-    const playAyaSequentially = async (index: number) => {
-      if (index >= ayahsInPage.length) {
-        currentSoundRef.current = null;
-        // Only reached by natural completion (stopping goes through onStop).
-        if (index > 0) {
-          trackPositiveMoment();
+      const finish = () => {
+        if (currentSoundRef.current === tap) currentSoundRef.current = null;
+      };
+
+      const playAyaSequentially = async (index: number) => {
+        if (!isCurrentPlayback(token)) return;
+        if (index >= ayahsInPage.length) {
+          finish();
+          // Only reached by natural completion (stopping goes through onStop).
+          if (index > 0) {
+            trackPositiveMoment();
+          }
+          return;
         }
-        return;
-      }
 
-      const aya = ayahsInPage[index];
-
-      const resolved = await resolvePlayableLocalAudioPath(
-        aya.audio_url,
-        'ayah',
-      );
-      if (!resolved) {
-        await playAyaSequentially(index + 1);
-        return;
-      }
-      const localPath = resolved.path;
-
-      if (!resolved.exists && !isDownloadingRef.current) {
-        isDownloadingRef.current = true;
-        try {
-          await downloadPageAudios(pageId, p => setDownloadProgress(p));
-        } catch (error) {
-          Toast.show({
-            type: 'error',
-            text1: 'Download failed',
-            text2:
-              error instanceof Error
-                ? error.message
-                : 'Error downloading page audios',
-          });
-        }
-        isDownloadingRef.current = false;
-      }
-
-      // Play sound
-      playSound(
-        localPath,
-        async () => {
+        const playable = await getPlayable(
+          ayahsInPage[index].audio_url,
+          'ayah',
+        );
+        if (!isCurrentPlayback(token)) return;
+        if (!playable) {
           await playAyaSequentially(index + 1);
-        },
-        () => {
-          currentSoundRef.current = null;
-        },
-      );
-    };
+          return;
+        }
+        if ('error' in playable) {
+          finish();
+          showPlaybackError(playable.error);
+          return;
+        }
 
-    // start recursive play
-    playAyaSequentially(0);
-    return;
-  }, [pageId, playSound]);
+        const next = ayahsInPage[index + 1];
+        if (next) prefetchAudio(next.audio_url, 'ayah');
+
+        playSound(
+          playable.path,
+          () => {
+            playAyaSequentially(index + 1);
+          },
+          finish,
+        );
+      };
+
+      playAyaSequentially(0);
+    },
+    [pageId, playSound],
+  );
 
   /** Play audio when a word is clicked */
   const handleWordClick = useCallback(
@@ -140,18 +183,15 @@ const useQuranPageActions = ({
       try {
         if (!audioUrl || audioUrl === 'null') return;
 
-        if (isDownloadingRef.current) {
-          Toast.show({ text1: 'جاري تحميل الصوتيات', type: 'info' });
-          return;
-        }
-
         const isAyahType = soundType === 'ayah';
         const isPageType = soundType === 'page';
 
         // Remove previous highlights
         if (currentSoundRef.current) {
           if (isPageType) {
+            // A tap during page playback stops it.
             currentSoundRef.current = null;
+            nextPlaybackToken();
             stopCurrentSound();
             return;
           }
@@ -165,10 +205,12 @@ const useQuranPageActions = ({
           }
         }
 
-        currentSoundRef.current = { ayaId, wordId };
+        const tap: Tap = { ayaId, wordId };
+        const token = nextPlaybackToken();
+        currentSoundRef.current = tap;
 
         if (isPageType) {
-          await playPageAudio();
+          await playPageAudio(tap, token);
           return;
         }
 
@@ -181,55 +223,51 @@ const useQuranPageActions = ({
           toggleHighlightWordHandler(wordId, true);
         }
 
-        const resolved = await resolvePlayableLocalAudioPath(
+        const clearHighlight = () => {
+          if (isAyahType) toggleHighlightAyaHandler(words, false);
+          else toggleHighlightWordHandler(wordId, false);
+        };
+        /** Clears this tap's highlight unless a newer tap took over. */
+        const release = () => {
+          if (currentSoundRef.current !== tap) return;
+          clearHighlight();
+          currentSoundRef.current = null;
+        };
+
+        const playable = await getPlayable(
           audioUrl,
           isAyahType ? 'ayah' : 'word',
         );
-        if (!resolved) {
+        if (!isCurrentPlayback(token)) {
+          // A newer tap (maybe on another page) won; drop ours quietly.
+          release();
           return;
         }
-        const localPath = resolved.path;
-
-        if (!resolved.exists && !isDownloadingRef.current) {
-          isDownloadingRef.current = true;
-          try {
-            await downloadPageAudios(pageId, p => setDownloadProgress(p));
-          } catch (error) {
-            const errorMessage =
-              (error instanceof Error && error.message) ||
-              'Something went wrong while downloading this page audio.';
-            Toast.show({
-              type: 'error',
-              text1: 'Download failed',
-              text2: errorMessage,
-            });
-          }
-          isDownloadingRef.current = false;
+        if (!playable || 'error' in playable) {
+          release();
+          if (playable) showPlaybackError(playable.error);
+          return;
         }
+
+        // Fetch the rest of this page quietly, after the tapped file.
+        downloadEngine.prefetchPage(pageId);
 
         // Play sound and clear highlight after playback
         playSound(
-          localPath,
+          playable.path,
           () => {
-            // finished playing -> remove highlight
-            if (isAyahType) toggleHighlightAyaHandler(words, false);
-            else toggleHighlightWordHandler(wordId, false);
-            currentSoundRef.current = null;
+            release();
             // A full ayah listened to is a good moment; single words are too
             // frequent to count.
             if (isAyahType) trackPositiveMoment();
           },
-          () => {
-            // stopped early -> remove highlight
-            if (isAyahType) toggleHighlightAyaHandler(words, false);
-            else toggleHighlightWordHandler(wordId, false);
-            currentSoundRef.current = null;
-          },
+          release,
         );
       } catch {
         Toast.show({
           type: 'error',
-          text1: 'Something Went Wrong!',
+          position: 'bottom',
+          text1: 'تعذّر تشغيل الصوت',
         });
       }
     },
@@ -249,7 +287,6 @@ const useQuranPageActions = ({
     handleWordClick,
     toggleHighlightAyaHandler,
     toggleHighlightWordHandler,
-    downloadProgress,
   };
 };
 

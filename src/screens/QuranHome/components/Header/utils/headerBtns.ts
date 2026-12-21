@@ -4,6 +4,12 @@ import { SoundType } from '../../../../../store/slices/pageSlice';
 import { QuranModalTypes } from '../../../hooks/useQuranModals';
 import { soundTypeWord } from '../Header';
 
+/** What a header button does: open a modal, cycle the sound type, or open Settings. */
+export type HeaderBtnAction =
+  | { type: 'modal'; modal: QuranModalTypes }
+  | { type: 'soundType' }
+  | { type: 'settings' };
+
 type HeaderBtnsParamsType = {
   currentPage: number;
   sura: { result: QuranSuraType | null };
@@ -16,14 +22,14 @@ export const BUTTON_CONFIGS = [
     id: 1,
     iconName: 'menu-book' as const,
     iconType: 'MaterialIcons' as const,
-    modalType: QuranModalTypes.Page,
+    action: { type: 'modal', modal: QuranModalTypes.Page } as HeaderBtnAction,
     getTitle: (params: HeaderBtnsParamsType) => params.currentPage.toString(),
   },
   {
     id: 2,
     iconName: 'note-text-outline' as const,
     iconType: 'MaterialCommunityIcons' as const,
-    modalType: QuranModalTypes.Suras,
+    action: { type: 'modal', modal: QuranModalTypes.Suras } as HeaderBtnAction,
     getTitle: (params: HeaderBtnsParamsType) =>
       params.sura.result?.name_arabic || '',
   },
@@ -31,7 +37,7 @@ export const BUTTON_CONFIGS = [
     id: 3,
     iconName: 'layers-outline' as const,
     iconType: 'Ionicons' as const,
-    modalType: QuranModalTypes.Juz,
+    action: { type: 'modal', modal: QuranModalTypes.Juz } as HeaderBtnAction,
     getTitle: (params: HeaderBtnsParamsType) =>
       params.juz?.juz_number.toString() || '',
   },
@@ -39,21 +45,21 @@ export const BUTTON_CONFIGS = [
     id: 4,
     iconName: 'sound' as const,
     iconType: 'AntDesign' as const,
-    modalType: null,
+    action: { type: 'soundType' } as HeaderBtnAction,
     getTitle: (params: HeaderBtnsParamsType) => soundTypeWord[params.soundType],
   },
   {
     id: 5,
     iconName: 'search' as const,
     iconType: 'MaterialIcons' as const,
-    modalType: QuranModalTypes.Search,
+    action: { type: 'modal', modal: QuranModalTypes.Search } as HeaderBtnAction,
     getTitle: () => 'البحث',
   },
   {
     id: 6,
     iconName: 'setting' as const,
     iconType: 'AntDesign' as const,
-    modalType: QuranModalTypes.Settings,
+    action: { type: 'settings' } as HeaderBtnAction,
     getTitle: () => 'الإعدادات',
   },
 ];

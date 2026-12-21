@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { WebView, WebViewMessageEvent } from 'react-native-webview';
-import * as Progress from 'react-native-progress';
 import { getPageData } from '../../../../database/getPageData';
 import { QuranPageData } from '../../../../database/types/quranPageData';
 import {
@@ -11,7 +10,6 @@ import {
 } from '../../../../utils/buildPageHTML';
 import useQuranPageActions from '../../hooks/useQuranPageActions';
 import { COLORS } from '../../../../constants/colors';
-import AppText from '../../../../components/AppText/AppText';
 import { styles } from './styles';
 import { View } from 'react-native';
 import {
@@ -50,7 +48,7 @@ const QuranPage = ({
 }: QuranPageProps) => {
   const [payload, setPayload] = useState<PagePayload | null>(null);
 
-  const { webViewRef, handleWordClick, downloadProgress } = useQuranPageActions({
+  const { webViewRef, handleWordClick } = useQuranPageActions({
     pageId,
     playSound,
     stopCurrentSound,
@@ -161,25 +159,9 @@ const QuranPage = ({
   );
 
   return (
+    // Nothing about downloads renders here: the page never moves or resizes.
     <View>
-      {downloadProgress > 0 && downloadProgress < 100 && (
-        <Progress.Bar
-          progress={downloadProgress / 100}
-          width={null}
-          height={3}
-          borderRadius={4}
-          color={COLORS.mutedOlive}
-          unfilledColor={COLORS.lightCream}
-          borderWidth={0}
-          children={
-            <AppText style={styles.progressText}>
-              {Math.round(downloadProgress)}%
-            </AppText>
-          }
-          style={{ width }}
-        />
-      )}
-      <View style={[styles.pageParent, { width, flex: 1 }]}>
+      <View style={[styles.pageParent, { width }]}>
         {/* @ts-expect-error WebView ref typing mismatch in current @types */}
         <WebView
           ref={webViewRef}
