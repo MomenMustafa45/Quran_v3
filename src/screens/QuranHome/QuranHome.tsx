@@ -14,7 +14,7 @@ import { useAppSelector } from '../../store/hooks/storeHooks';
 import { COLORS } from '../../constants/colors';
 import LandScapeBtn from './components/LandScapeBtn/LandScapeBtn';
 import { QURAN_PAGE_IDS } from '../../constants/quranPages';
-import { useNavigation } from '@react-navigation/native';
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { AppStackParamList } from '../../navigation';
 import { getAnalytics, logEvent } from '@react-native-firebase/analytics';
@@ -32,6 +32,7 @@ const QuranHome = () => {
   const isDarkMode = useAppSelector(state => state.page.isDarkMode);
   const navigation =
     useNavigation<NativeStackNavigationProp<AppStackParamList>>();
+  const route = useRoute<RouteProp<AppStackParamList, 'QuranHome'>>();
 
   // Track screen view every time this screen is focused
   useEffect(() => {
@@ -94,6 +95,20 @@ const QuranHome = () => {
     navigation.navigate('Settings');
   }, [navigation]);
 
+  const handleOpenFavorites = useCallback(() => {
+    logEvent(analytics, 'favorites_opened');
+    navigation.navigate('Favorites');
+  }, [navigation]);
+
+  // A page chosen on another screen (Favorites) comes back as a param.
+  const jumpTo = route.params?.jumpTo;
+  const jumpId = route.params?.jumpId;
+  useEffect(() => {
+    if (jumpTo) scrollToIndex(jumpTo);
+    // Only a new request (jumpId) should move the page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [jumpId]);
+
   const renderItem = useCallback(
     ({ item }: { item: number }) => (
       <QuranPage
@@ -115,10 +130,9 @@ const QuranHome = () => {
       ]}
     >
       <Header
-        juzs={juzs}
-        suras={suras}
         showModal={handleShowModal}
         onOpenSettings={handleOpenSettings}
+        onOpenFavorites={handleOpenFavorites}
         isLandscape={!isPortrait}
       />
 

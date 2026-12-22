@@ -81,25 +81,6 @@ export const styles = StyleSheet.create({
   },
   barFill: { height: '100%', borderRadius: RADIUS.pill },
 
-  // segmented control
-  segmented: {
-    flexDirection: flexDirectionRow,
-    borderRadius: RADIUS.md,
-    padding: 3,
-    minHeight: HIT,
-  },
-  segmentIndicatorTrack: {
-    flexDirection: flexDirectionRow,
-    padding: 3,
-  },
-  segmentIndicator: { height: '100%', borderRadius: RADIUS.md - 3 },
-  segment: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    minHeight: HIT - 6,
-  },
-
   // search
   search: {
     ...row,

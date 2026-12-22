@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -7,15 +7,20 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import AppText from '../../../components/AppText/AppText';
-import PressableFeedback from '../../../components/PressableFeedback/PressableFeedback';
-import { useAppTheme } from '../../../constants/theme';
-import { styles } from '../styles';
+import AppText from '../AppText/AppText';
+import PressableFeedback from '../PressableFeedback/PressableFeedback';
+import { useAppTheme } from '../../constants/theme';
+import { flexDirectionRow } from '../../constants/desingSystem';
+import { HIT, RADIUS, TYPE } from '../../constants/uiTokens';
 
 type SegmentedControlProps<T extends string> = {
   segments: ReadonlyArray<{ key: T; label: string }>;
   value: T;
   onChange: (key: T) => void;
+  /** Track color; defaults to the surface color (for use on a screen). */
+  background?: string;
+  style?: StyleProp<ViewStyle>;
+  accessibilityLabel?: string;
 };
 
 const INSET = 3;
@@ -25,6 +30,9 @@ function SegmentedControl<T extends string>({
   segments,
   value,
   onChange,
+  background,
+  style,
+  accessibilityLabel,
 }: SegmentedControlProps<T>) {
   const theme = useAppTheme();
   const reduceMotion = useReducedMotion();
@@ -55,17 +63,22 @@ function SegmentedControl<T extends string>({
   return (
     <View
       accessibilityRole="tablist"
+      accessibilityLabel={accessibilityLabel}
       onLayout={event => setWidth(event.nativeEvent.layout.width)}
-      style={[styles.segmented, { backgroundColor: theme.surface }]}
+      style={[
+        styles.segmented,
+        { backgroundColor: background ?? theme.surface },
+        style,
+      ]}
     >
       {segmentWidth > 0 && (
         <View
           pointerEvents="none"
-          style={[StyleSheet.absoluteFill, styles.segmentIndicatorTrack]}
+          style={[StyleSheet.absoluteFill, styles.indicatorTrack]}
         >
           <Animated.View
             style={[
-              styles.segmentIndicator,
+              styles.indicator,
               { width: segmentWidth, backgroundColor: theme.accent },
               indicatorStyle,
             ]}
@@ -85,7 +98,7 @@ function SegmentedControl<T extends string>({
           >
             <AppText
               style={[
-                styles.body,
+                styles.label,
                 { color: selected ? theme.onAccent : theme.text },
               ]}
             >
@@ -97,5 +110,26 @@ function SegmentedControl<T extends string>({
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  segmented: {
+    flexDirection: flexDirectionRow,
+    borderRadius: RADIUS.md,
+    padding: INSET,
+    minHeight: HIT,
+  },
+  indicatorTrack: {
+    flexDirection: flexDirectionRow,
+    padding: INSET,
+  },
+  indicator: { height: '100%', borderRadius: RADIUS.md - INSET },
+  segment: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: HIT - INSET * 2,
+  },
+  label: { fontSize: TYPE.body },
+});
 
 export default SegmentedControl;
