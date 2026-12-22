@@ -216,7 +216,7 @@ const DownloadsScreen = () => {
   const listHeader = useMemo(() => {
     const showBulk = !searching && !isLandscape;
     const showLegend = segment === 'pages';
-    if (!showBulk && !showLegend) return null;
+    if (!showBulk && !showLegend) return undefined;
     return (
       <View
         style={[styles.listHeader, segment === 'pages' && styles.gridHeader]}
@@ -235,7 +235,7 @@ const DownloadsScreen = () => {
           hint={EMPTY_HINTS[segment]}
           onClear={clearQuery}
         />
-      ) : null,
+      ) : undefined,
     [searching, deferredQuery, segment, clearQuery],
   );
 

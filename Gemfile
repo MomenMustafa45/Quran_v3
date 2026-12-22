@@ -16,3 +16,4 @@ gem 'benchmark'
 gem 'mutex_m'
 
 gem "fastlane", "~> 2.237"
+gem 'nkf'

@@ -14,10 +14,14 @@ if linkage != nil
   use_frameworks! :linkage => linkage.to_sym
 end
 pod 'Google-Mobile-Ads-SDK'
+# The Google Mobile Ads and UMP SDKs ship static binaries; build the RN wrapper
+# as a static framework so it can link them under dynamic frameworks.
+$RNGoogleMobileAdsAsStaticFramework = true
 target 'forsa_quran' do
   config = use_native_modules!
-use_frameworks! :linkage => :static
-$RNFirebaseAsStaticFramework = true
+  # react-native-firebase 27+ gets the Firebase iOS SDK through Swift Package
+  # Manager, which only links correctly with dynamic frameworks.
+  use_frameworks! :linkage => :dynamic
   use_react_native!(
     :path => config[:reactNativePath],
     # An absolute path to your application root.
@@ -40,6 +44,17 @@ post_install do |installer|
       target.build_configurations.each do |config|
         config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17'
       end
+    end
+  end
+
+  # react-native-sound uses AVFoundation without declaring it in its podspec.
+  # With dynamic frameworks every pod links on its own, so add it here.
+  installer.pods_project.targets.each do |target|
+    next unless target.name == 'RNSound'
+    target.build_configurations.each do |config|
+      flags = config.build_settings['OTHER_LDFLAGS'] || ['$(inherited)']
+      flags = [flags] if flags.is_a?(String)
+      config.build_settings['OTHER_LDFLAGS'] = flags + ['-framework', 'AVFoundation']
     end
   end
 
