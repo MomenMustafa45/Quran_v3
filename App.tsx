@@ -4,7 +4,6 @@ import {
   Platform,
   StatusBar,
   StyleSheet,
-  useColorScheme,
 } from 'react-native';
 import AppContainer from './src/navigation';
 import Toast from 'react-native-toast-message';
@@ -13,10 +12,39 @@ import { store } from './src/store/store';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { useEffect } from 'react';
 import { initReviewPrompt } from './src/utils/reviewPrompt';
+import { useAppTheme } from './src/constants/theme';
+
+/**
+ * The status bar follows the app's own dark mode (not the phone's), and the
+ * area behind it takes the header color so it reads as part of the header.
+ * The bottom inset takes the screen background.
+ */
+function AppShell() {
+  const theme = useAppTheme();
+
+  return (
+    <SafeAreaView
+      edges={['top', 'left', 'right']}
+      style={[styles.container, { backgroundColor: theme.header }]}
+    >
+      <StatusBar barStyle={theme.isDark ? 'light-content' : 'dark-content'} />
+      <SafeAreaView
+        edges={['bottom']}
+        style={[styles.container, { backgroundColor: theme.background }]}
+      >
+        <KeyboardAvoidingView
+          style={styles.container}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        >
+          <AppContainer />
+          <Toast />
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </SafeAreaView>
+  );
+}
 
 function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
   useEffect(() => {
     initReviewPrompt();
   }, []);
@@ -24,20 +52,9 @@ function App() {
   return (
     <GestureHandlerRootView style={styles.container}>
       <SafeAreaProvider>
-        <SafeAreaView style={styles.container}>
-          <KeyboardAvoidingView
-            style={styles.container}
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          >
-            <StatusBar
-              barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-            />
-            <Provider store={store}>
-              <AppContainer />
-            </Provider>
-            <Toast />
-          </KeyboardAvoidingView>
-        </SafeAreaView>
+        <Provider store={store}>
+          <AppShell />
+        </Provider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
