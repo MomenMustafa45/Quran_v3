@@ -5,6 +5,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import QuranHome from '../screens/QuranHome/QuranHome';
 import SettingsScreen from '../screens/Settings/SettingsScreen';
 import DownloadsScreen from '../screens/Downloads/DownloadsScreen';
+import FavoritesScreen from '../screens/Favorites/FavoritesScreen';
 import {
   getCrashlytics,
   log,
@@ -13,9 +14,11 @@ import {
 } from '@react-native-firebase/crashlytics';
 
 export type AppStackParamList = {
-  QuranHome: undefined;
+  /** `jumpTo`: open this page (e.g. from Favorites); `jumpId` makes each request unique. */
+  QuranHome: { jumpTo?: number; jumpId?: number } | undefined;
   Settings: undefined;
   Downloads: undefined;
+  Favorites: undefined;
 };
 
 // Native stack: uses platform navigation primitives via react-native-screens,
@@ -49,6 +52,7 @@ const AppContainer = () => {
         <Stack.Screen name="QuranHome" component={QuranHome} />
         <Stack.Screen name="Settings" component={SettingsScreen} />
         <Stack.Screen name="Downloads" component={DownloadsScreen} />
+        <Stack.Screen name="Favorites" component={FavoritesScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
