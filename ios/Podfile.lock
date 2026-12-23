@@ -11,9 +11,6 @@ PODS:
     - ReactNativeDependencies
   - glog (0.3.5):
     - ReactNativeDependencies
-  - Google-Mobile-Ads-SDK (13.13.0):
-    - GoogleUserMessagingPlatform (>= 1.1)
-  - GoogleUserMessagingPlatform (3.1.0)
   - GRDB.swift (6.24.1):
     - GRDB.swift/standard (= 6.24.1)
   - GRDB.swift/standard (6.24.1)
@@ -2373,32 +2370,6 @@ PODS:
     - ReactNativeDependencies
     - RNWorklets (>= 0.8.0)
     - Yoga
-  - RNGoogleMobileAds (17.6.1):
-    - Google-Mobile-Ads-SDK (= 13.13.0)
-    - GoogleUserMessagingPlatform (= 3.1.0)
-    - hermes-engine
-    - RCTRequired
-    - RCTTypeSafety
-    - React-bridging
-    - React-Core
-    - React-Core-prebuilt
-    - React-cxxstableapi
-    - React-debug
-    - React-Fabric
-    - React-FabricImage
-    - React-featureflags
-    - React-graphics
-    - React-ImageManager
-    - React-jsi
-    - React-NativeModulesApple
-    - React-RCTFabric
-    - React-renderercss
-    - React-rendererdebug
-    - React-utils
-    - ReactCodegen
-    - ReactCommon/turbomodule/core
-    - ReactNativeDependencies
-    - Yoga
   - RNReanimated (4.8.1):
     - hermes-engine
     - RCTRequired
@@ -2694,7 +2665,6 @@ DEPENDENCIES:
   - FBLazyVector (from `build/rncore-facades/FBLazyVector`)
   - fmt (from `build/rndeps-facades/fmt`)
   - glog (from `build/rndeps-facades/glog`)
-  - Google-Mobile-Ads-SDK
   - GRDB.swift
   - hermes-engine (from `../node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec`)
   - NitroMmkv (from `../node_modules/react-native-mmkv`)
@@ -2788,7 +2758,6 @@ DEPENDENCIES:
   - "RNFBApp (from `../node_modules/@react-native-firebase/app`)"
   - "RNFBCrashlytics (from `../node_modules/@react-native-firebase/crashlytics`)"
   - RNGestureHandler (from `../node_modules/react-native-gesture-handler`)
-  - RNGoogleMobileAds (from `../node_modules/react-native-google-mobile-ads`)
   - RNReanimated (from `../node_modules/react-native-reanimated`)
   - RNScreens (from `../node_modules/react-native-screens`)
   - RNSound (from `../node_modules/react-native-sound`)
@@ -2799,8 +2768,6 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
-    - Google-Mobile-Ads-SDK
-    - GoogleUserMessagingPlatform
     - GRDB.swift
     - MMKVCore
 
@@ -3000,8 +2967,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-firebase/crashlytics"
   RNGestureHandler:
     :path: "../node_modules/react-native-gesture-handler"
-  RNGoogleMobileAds:
-    :path: "../node_modules/react-native-google-mobile-ads"
   RNReanimated:
     :path: "../node_modules/react-native-reanimated"
   RNScreens:
@@ -3024,8 +2989,6 @@ SPEC CHECKSUMS:
   FBLazyVector: e64a34cec007e2e5867ee26ec5297ed91d060dda
   fmt: ba0886e864ebb21d14c98b2e12e164b8002f5b93
   glog: 3cf7cb46f743c4bc758ae3e6d9c15bd1b4cfd6d4
-  Google-Mobile-Ads-SDK: 868e0a62cf09e990ce7ac0a593072857a1ba83a3
-  GoogleUserMessagingPlatform: befe603da6501006420c206222acd449bba45a9c
   GRDB.swift: 136dcb5d8dddca50aae3ba7d77475f79e7232cd8
   hermes-engine: 319297c29f3f1ae72ab9c015de2a23b212be4cc2
   MMKVCore: 3d16ce9f7d411e135020915fde98a056859a1efa
@@ -3119,7 +3082,6 @@ SPEC CHECKSUMS:
   RNFBApp: 70899c0720ddf332978641b3aeb3b8c34ec33d0d
   RNFBCrashlytics: c54c625bfb5985feac033adb438e98fc0d6ce89f
   RNGestureHandler: 960a55215b22309052e9d8820d978d08315f58b1
-  RNGoogleMobileAds: d311d53134f76036d86b34fa021e58a827fae293
   RNReanimated: d84e30d689b7062875bc4c1f854b05ece131dbd8
   RNScreens: 90833826e94a3b4b28692173db6f01267ec1afac
   RNSound: a362ed3126014fb0ea4220a3ff580d9a5cd8a5d6
@@ -3128,6 +3090,6 @@ SPEC CHECKSUMS:
   SocketRocket: 37aec555668fb852ec12e3c0de59a86ca58f0871
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e
 
-PODFILE CHECKSUM: 9a2b2976403779561f2a604f5caf32a1fde0a921
+PODFILE CHECKSUM: b36b7f13bf49314b9f7a6dd1ca723761bba312ed
 
 COCOAPODS: 1.16.2

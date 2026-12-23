@@ -27,7 +27,6 @@
     "react-native": "0.89.1",
     "react-native-bootsplash": "^7.4.1",
     "react-native-gesture-handler": "^3.5.1",
-    "react-native-google-mobile-ads": "^17.6.1",
     "react-native-in-app-review": "^4.4.2",
     "react-native-mmkv": "^4.3.2",
     "react-native-nitro-modules": "^0.37.2",

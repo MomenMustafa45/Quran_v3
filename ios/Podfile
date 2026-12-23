@@ -13,10 +13,6 @@ if linkage != nil
   Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
   use_frameworks! :linkage => linkage.to_sym
 end
-pod 'Google-Mobile-Ads-SDK'
-# The Google Mobile Ads and UMP SDKs ship static binaries; build the RN wrapper
-# as a static framework so it can link them under dynamic frameworks.
-$RNGoogleMobileAdsAsStaticFramework = true
 target 'forsa_quran' do
   config = use_native_modules!
   # react-native-firebase 27+ gets the Firebase iOS SDK through Swift Package
