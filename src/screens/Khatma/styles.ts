@@ -1,0 +1,112 @@
+import { StyleSheet } from 'react-native';
+import { flexDirectionRow } from '../../constants/desingSystem';
+import { HIT, RADIUS, SPACE, TYPE } from '../../constants/uiTokens';
+
+/** Content never stretches wider than this (tablets, landscape). */
+const CONTENT_MAX_WIDTH = 640;
+
+const row = { flexDirection: flexDirectionRow, alignItems: 'center' } as const;
+
+export const styles = StyleSheet.create({
+  screen: { flex: 1 },
+  scroll: { flex: 1 },
+  content: {
+    padding: SPACE.lg,
+    rowGap: SPACE.md,
+    width: '100%',
+    maxWidth: CONTENT_MAX_WIDTH,
+    alignSelf: 'center',
+  },
+  hero: { alignItems: 'center', rowGap: SPACE.sm, paddingVertical: SPACE.xl },
+  heroIcon: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: SPACE.xs,
+  },
+  heroTitle: { fontSize: TYPE.headline },
+  body: { fontSize: TYPE.body, lineHeight: 24 },
+  caption: { fontSize: TYPE.caption },
+  pill: {
+    ...row,
+    columnGap: SPACE.xs,
+    borderRadius: RADIUS.pill,
+    paddingHorizontal: SPACE.md,
+    paddingVertical: SPACE.xs,
+    marginTop: SPACE.xs,
+  },
+  sectionTitle: {
+    ...row,
+    columnGap: SPACE.xs + 2,
+    marginTop: SPACE.sm,
+    paddingHorizontal: SPACE.xs,
+  },
+  sectionTitleText: { fontSize: TYPE.caption + 1 },
+  durations: {
+    flexDirection: flexDirectionRow,
+    flexWrap: 'wrap',
+    gap: SPACE.sm,
+  },
+  duration: {
+    flexGrow: 1,
+    flexBasis: '30%',
+    minHeight: 64,
+    borderRadius: RADIUS.md,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: SPACE.sm,
+    paddingHorizontal: SPACE.xs,
+    rowGap: SPACE.xxs,
+  },
+  durationLabel: { fontSize: TYPE.title },
+  durationHint: { fontSize: 12 },
+  summary: { rowGap: SPACE.md, marginTop: SPACE.xs },
+  summaryRow: { ...row, columnGap: SPACE.sm },
+  summaryLabel: { flex: 1, fontSize: TYPE.body, textAlign: 'right' },
+  summaryValue: { fontSize: TYPE.body },
+  card: { rowGap: SPACE.md },
+  cardHead: { ...row, justifyContent: 'space-between' },
+  cardTitle: { fontSize: TYPE.title },
+  percent: { fontSize: TYPE.title },
+  wirdRange: { fontSize: TYPE.headline },
+  doneRow: { ...row, columnGap: SPACE.xs + 2 },
+  stats: { ...row, columnGap: SPACE.sm, alignItems: 'stretch' },
+  stat: {
+    flex: 1,
+    alignItems: 'center',
+    borderRadius: RADIUS.md,
+    paddingVertical: SPACE.md,
+    paddingHorizontal: SPACE.xs,
+    rowGap: SPACE.xxs,
+  },
+  statValue: { fontSize: TYPE.body },
+  statLabel: { fontSize: 12 },
+  tip: {
+    ...row,
+    alignItems: 'flex-start',
+    columnGap: SPACE.sm,
+    borderRadius: RADIUS.md,
+    padding: SPACE.md,
+  },
+  tipText: { flex: 1, fontSize: TYPE.caption, lineHeight: 20 },
+  menu: { borderRadius: RADIUS.lg, overflow: 'hidden' },
+  menuRow: {
+    ...row,
+    columnGap: SPACE.md,
+    minHeight: 54,
+    paddingHorizontal: SPACE.lg,
+  },
+  menuLabel: { flex: 1, fontSize: TYPE.body },
+  button: {
+    ...row,
+    justifyContent: 'center',
+    columnGap: SPACE.sm,
+    minHeight: HIT + 6,
+    borderRadius: RADIUS.md,
+    paddingHorizontal: SPACE.lg,
+  },
+  buttonText: { fontSize: TYPE.title },
+});

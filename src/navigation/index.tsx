@@ -6,6 +6,7 @@ import QuranHome from '../screens/QuranHome/QuranHome';
 import SettingsScreen from '../screens/Settings/SettingsScreen';
 import DownloadsScreen from '../screens/Downloads/DownloadsScreen';
 import FavoritesScreen from '../screens/Favorites/FavoritesScreen';
+import KhatmaScreen from '../screens/Khatma/KhatmaScreen';
 import {
   getCrashlytics,
   log,
@@ -19,6 +20,7 @@ export type AppStackParamList = {
   Settings: undefined;
   Downloads: undefined;
   Favorites: undefined;
+  Khatma: undefined;
 };
 
 // Native stack: uses platform navigation primitives via react-native-screens,
@@ -53,6 +55,7 @@ const AppContainer = () => {
         <Stack.Screen name="Settings" component={SettingsScreen} />
         <Stack.Screen name="Downloads" component={DownloadsScreen} />
         <Stack.Screen name="Favorites" component={FavoritesScreen} />
+        <Stack.Screen name="Khatma" component={KhatmaScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

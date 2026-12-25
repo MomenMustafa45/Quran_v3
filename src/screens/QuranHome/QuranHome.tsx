@@ -10,6 +10,7 @@ import SurasModal from '../../components/modals/SurasModal/SurasModal';
 import JuzModal from '../../components/modals/JuzModal/JuzModal';
 import SearchModal from '../../components/modals/SearchModal/SearchModal';
 import useHomeInitialActions from './hooks/useHomeInitialActions';
+import useKhatmaPageTracking from './hooks/useKhatmaPageTracking';
 import { useAppSelector } from '../../store/hooks/storeHooks';
 import { COLORS } from '../../constants/colors';
 import LandScapeBtn from './components/LandScapeBtn/LandScapeBtn';
@@ -95,6 +96,13 @@ const QuranHome = () => {
     navigation.navigate('Settings');
   }, [navigation]);
 
+  const handleOpenKhatma = useCallback(() => {
+    logEvent(analytics, 'khatma_opened');
+    navigation.navigate('Khatma');
+  }, [navigation]);
+
+  useKhatmaPageTracking();
+
   const handleOpenFavorites = useCallback(() => {
     logEvent(analytics, 'favorites_opened');
     navigation.navigate('Favorites');
@@ -133,6 +141,7 @@ const QuranHome = () => {
         showModal={handleShowModal}
         onOpenSettings={handleOpenSettings}
         onOpenFavorites={handleOpenFavorites}
+        onOpenKhatma={handleOpenKhatma}
         isLandscape={!isPortrait}
       />
 
