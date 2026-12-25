@@ -12,6 +12,7 @@ import { getAyahsByPageId } from '../../../database/getAyahsByPageId';
 import { trackPositiveMoment } from '../../../utils/reviewPrompt';
 import { downloadEngine } from '../../../services/downloads';
 import type { EnsureResult } from '../../../services/downloads';
+import type { SoundType } from '../../../store/slices/pageSlice';
 
 type useQuranPageActionsProps = {
   pageId: number;
@@ -23,7 +24,12 @@ type useQuranPageActionsProps = {
   stopCurrentSound: () => void;
 };
 
-type Tap = { ayaId: number; wordId: string };
+/**
+ * A tap remembers the listen type it was made with, so its highlight is
+ * cleared the way it was drawn even if the type changes in Settings while it
+ * is still playing.
+ */
+type Tap = { ayaId: number; wordId: string; type: SoundType };
 
 // Shared by every page: only the most recent tap may start playback. A tap
 // that is still waiting for its audio when a newer one arrives never plays.
@@ -186,8 +192,15 @@ const useQuranPageActions = ({
         const isAyahType = soundType === 'ayah';
         const isPageType = soundType === 'page';
 
-        // Remove previous highlights
-        if (currentSoundRef.current) {
+        // Remove the previous highlight, the way that tap drew it.
+        const prev = currentSoundRef.current;
+        if (prev) {
+          if (prev.type === 'ayah') {
+            const prevWords = await getWordsByAyaID(prev.ayaId);
+            toggleHighlightAyaHandler(prevWords, false);
+          } else if (prev.type === 'word') {
+            toggleHighlightWordHandler(prev.wordId, false);
+          }
           if (isPageType) {
             // A tap during page playback stops it.
             currentSoundRef.current = null;
@@ -195,17 +208,9 @@ const useQuranPageActions = ({
             stopCurrentSound();
             return;
           }
-          if (isAyahType) {
-            const prevWords = await getWordsByAyaID(
-              currentSoundRef.current.ayaId,
-            );
-            toggleHighlightAyaHandler(prevWords, false);
-          } else {
-            toggleHighlightWordHandler(currentSoundRef.current.wordId, false);
-          }
         }
 
-        const tap: Tap = { ayaId, wordId };
+        const tap: Tap = { ayaId, wordId, type: soundType };
         const token = nextPlaybackToken();
         currentSoundRef.current = tap;
 

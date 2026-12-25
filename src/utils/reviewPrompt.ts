@@ -5,7 +5,7 @@
 // Install (MMKV is already in your project):
 //   npm install react-native-in-app-review
 
-import { MMKV } from 'react-native-mmkv';
+import { createMMKV } from 'react-native-mmkv';
 import InAppReview from 'react-native-in-app-review';
 
 // ---- Settings you can tune ----
@@ -17,7 +17,7 @@ const MAX_ASKS = 3; // stop asking after this many tries
 
 // Separate MMKV instance so it never clashes with your app's other keys.
 // If you prefer, replace this with your existing MMKV instance.
-const storage = new MMKV({ id: 'review-prompt' });
+const storage = createMMKV({ id: 'review-prompt' });
 
 const STORAGE_KEY = 'review_prompt_state_v1';
 const DAY_MS = 24 * 60 * 60 * 1000;

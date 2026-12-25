@@ -1,6 +1,6 @@
-import { MMKV } from 'react-native-mmkv';
+import { createMMKV } from 'react-native-mmkv';
 
-export const storage = new MMKV();
+export const storage = createMMKV();
 
 // MMKV does not store a value's type, so a value must be read with the getter
 // matching how it was written. Reading a number key with getString (as the old
@@ -20,7 +20,7 @@ export const getBooleanItem = (key: string): boolean | undefined =>
   storage.getBoolean(key);
 
 export const removeItem = (key: string) => {
-  storage.delete(key);
+  storage.remove(key);
 };
 
 export const clearStorage = () => {

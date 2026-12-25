@@ -131,7 +131,7 @@ const FavoritesScreen = () => {
               onChange={setSort}
               style={styles.sort}
             />
-          ) : null
+          ) : undefined
         }
         ListEmptyComponent={<EmptyState />}
         showsVerticalScrollIndicator={false}
