@@ -8,4 +8,6 @@ export const STORAGE_KEYS = {
   IS_DARK_MODE: 'isDarkMode',
   LEGACY_FONTS_CLEANED: 'legacyFontsCleaned',
   FAVORITE_PAGES: 'favoritePages',
+  KHATMA: 'khatma',
+  TAFSIR_SOURCE: 'tafsirSource',
 };

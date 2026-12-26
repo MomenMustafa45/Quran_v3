@@ -6,7 +6,108 @@ import { encodeWordClickPayload } from './webViewWordPayload';
 const WORD_CLICK_DELEGATION_SCRIPT = `
 <script>
 (function () {
+  // (a page swipe or scroll) is not a long press.
+  var LONG_PRESS_MS = 450;
+  var MOVE_TOLERANCE = 10;
+  var pressTimer = null;
+  var pressX = 0;
+  var pressY = 0;
+  var suppressClick = false;
+
+  function cancelPress() {
+    if (pressTimer) clearTimeout(pressTimer);
+    pressTimer = null;
+  }
+
+  // Flashes every word of the ayah, so the reader sees which one opened.
+  function flashAyah(aya) {
+    var words = document.querySelectorAll('.word[data-aya="' + aya + '"]');
+    Array.prototype.forEach.call(words, function (el) {
+      el.classList.remove('ayah-press');
+      void el.offsetWidth;
+      el.classList.add('ayah-press');
+      el.addEventListener('animationend', function onEnd() {
+        el.removeEventListener('animationend', onEnd);
+        el.classList.remove('ayah-press');
+      });
+    });
+  }
+
+  // The word under the finger, or the nearest word on that line: justified
+  // lines leave gaps between words, and a press in a gap should still count.
+  function wordAt(target, x) {
+    if (!target || !target.closest) return null;
+    var word = target.closest('.word[data-aya]');
+    if (word) return word;
+    var line = target.closest('.line');
+    if (!line) return null;
+    var nearest = null;
+    var best = Infinity;
+    Array.prototype.forEach.call(
+      line.querySelectorAll('.word[data-aya]'),
+      function (el) {
+        var rect = el.getBoundingClientRect();
+        var distance =
+          x < rect.left ? rect.left - x : x > rect.right ? x - rect.right : 0;
+        if (distance < best) {
+          best = distance;
+          nearest = el;
+        }
+      },
+    );
+    return nearest;
+  }
+
+  document.body.addEventListener(
+    'touchstart',
+    function (event) {
+      // A new touch: the click that may follow a long press has passed.
+      suppressClick = false;
+      cancelPress();
+      if (event.touches.length !== 1) return;
+      var wordEl = wordAt(event.target, event.touches[0].clientX);
+      if (!wordEl || !window.ReactNativeWebView) return;
+      pressX = event.touches[0].clientX;
+      pressY = event.touches[0].clientY;
+      pressTimer = setTimeout(function () {
+        pressTimer = null;
+        suppressClick = true;
+        var aya = wordEl.getAttribute('data-aya');
+        flashAyah(aya);
+        window.ReactNativeWebView.postMessage(
+          JSON.stringify({ longPress: true, aya: Number(aya) }),
+        );
+      }, LONG_PRESS_MS);
+    },
+    { passive: true },
+  );
+  document.body.addEventListener(
+    'touchmove',
+    function (event) {
+      if (!pressTimer) return;
+      var touch = event.touches[0];
+      if (
+        Math.abs(touch.clientX - pressX) > MOVE_TOLERANCE ||
+        Math.abs(touch.clientY - pressY) > MOVE_TOLERANCE
+      ) {
+        cancelPress();
+      }
+    },
+    { passive: true },
+  );
+  document.body.addEventListener('touchend', cancelPress, { passive: true });
+  document.body.addEventListener('touchcancel', cancelPress, { passive: true });
+  // No text selection menu or link preview on a long press.
+  document.addEventListener('contextmenu', function (event) {
+    event.preventDefault();
+  });
+
   document.body.addEventListener('click', function (event) {
+    // The tap that ended a long press must not also play audio.
+    if (suppressClick) {
+      suppressClick = false;
+      return;
+    }
     var target = event.target;
     if (!target || !target.closest) return;
     var wordEl = target.closest('.word[data-payload]');
@@ -131,6 +232,10 @@ export const buildPageHTML = ({
             padding:0 1.5vw;
             background-color:transparent;
             overflow: scroll;
+            /* Long press opens the tafsir, not text selection. */
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
  }
           .line {
             display: flex;
@@ -151,6 +256,19 @@ export const buildPageHTML = ({
             white-space: nowrap;
             font-weight:bold;
             color: var(--text-color);
+          }
+          .word.ayah-press {
+            border-radius: 6px;
+            -webkit-animation: ayahPress 1.2s ease-out both;
+            animation: ayahPress 1.2s ease-out both;
+          }
+          @-webkit-keyframes ayahPress {
+            0%, 40% { background-color: ${COLORS.goldAccent}66; }
+            100% { background-color: transparent; }
+          }
+          @keyframes ayahPress {
+            0%, 40% { background-color: ${COLORS.goldAccent}66; }
+            100% { background-color: transparent; }
           }
           .word.search-flash {
             border-radius: 6px;
@@ -229,7 +347,7 @@ export const buildPageHTML = ({
                     aya: w.ayat_id,
                   });
 
-                  return `<p id="${wordId}" class="word" data-payload="${payload}">${escapeHtml(w.word_qpc_v4 ?? '')}</p>`;
+                  return `<p id="${wordId}" class="word" data-aya="${w.ayat_id}" data-payload="${payload}">${escapeHtml(w.word_qpc_v4 ?? '')}</p>`;
                 })
                 .join(' ')}
             </div>

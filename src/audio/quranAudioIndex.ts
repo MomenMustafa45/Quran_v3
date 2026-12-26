@@ -210,4 +210,14 @@ export const getJuzPages = (juz: number) => range(...getJuzPageRange(juz));
 
 export const getSuraName = (sura: number) => SURA_NAMES[sura - 1] ?? '';
 
+export const AYAH_TOTAL = AYAH_COUNT;
+
+export type AyahLocation = { sura: number; ayah: number; page: number };
+
+/** Sura, ayah number and page of an ayah id (1..6236); null if invalid. */
+export function getAyahLocation(id: number): AyahLocation | null {
+  if (!Number.isInteger(id) || id < 1 || id > AYAH_COUNT) return null;
+  return { sura: AYAH_SURA[id], ayah: AYAH_NUMBER[id], page: AYAH_PAGE[id] };
+}
+
 export const ALL_PAGES: readonly number[] = range(1, PAGE_COUNT);

@@ -29,6 +29,8 @@ type QuranPageProps = {
   stopCurrentSound: () => void;
   isPortrait: boolean;
   width: number;
+  /** A word was long-pressed: show the tafsir of its ayah. */
+  onAyahLongPress: (ayahId: number) => void;
 };
 
 type PagePayload = {
@@ -45,6 +47,7 @@ const QuranPage = ({
   stopCurrentSound,
   isPortrait,
   width,
+  onAyahLongPress,
 }: QuranPageProps) => {
   const [payload, setPayload] = useState<PagePayload | null>(null);
 
@@ -142,9 +145,15 @@ const QuranPage = ({
           word?: string;
           aya?: number | string;
           ready?: boolean;
+          longPress?: boolean;
         };
         if (parsed.ready) {
           setIsDocumentReady(true);
+          return;
+        }
+        if (parsed.longPress) {
+          const ayahId = Number(parsed.aya);
+          if (Number.isInteger(ayahId) && ayahId > 0) onAyahLongPress(ayahId);
           return;
         }
         if (!parsed.audio || !parsed.word || parsed.aya === undefined) {
@@ -155,7 +164,7 @@ const QuranPage = ({
         return;
       }
     },
-    [handleWordClick],
+    [handleWordClick, onAyahLongPress],
   );
 
   return (

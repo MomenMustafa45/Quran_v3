@@ -10,8 +10,10 @@ import { flexDirectionRow } from '../../../../constants/desingSystem';
 import { RADIUS, SPACE, TYPE, uiStyles } from '../../../../constants/uiTokens';
 import type { SoundType } from '../../../../store/slices/pageSlice';
 import { useFavorites } from '../../../../services/favorites';
+import { useKhatmaProgress } from '../../../../services/khatma';
 
 export type ReaderMenuAction =
+  | 'khatma'
   | 'favorites'
   | 'suras'
   | 'juz'
@@ -47,6 +49,7 @@ const ITEMS: ReadonlyArray<{
   icon: string;
   label: string;
 }> = [
+  { action: 'khatma', icon: 'calendar-check-outline', label: 'خطة الختمة' },
   { action: 'favorites', icon: 'bookmark-multiple-outline', label: 'المفضلة' },
   { action: 'suras', icon: 'format-list-bulleted', label: 'فهرس السور' },
   { action: 'juz', icon: 'layers-outline', label: 'الأجزاء' },
@@ -74,6 +77,7 @@ const ReaderMenuSheet = ({
 }: ReaderMenuSheetProps) => {
   const theme = useAppTheme();
   const favoriteCount = useFavorites().length;
+  const { progress: khatmaProgress } = useKhatmaProgress();
 
   // Stays mounted while the closing animation runs.
   const [mounted, setMounted] = useState(open);
@@ -155,16 +159,43 @@ const ReaderMenuSheet = ({
         </AppText>
       </View>
 
+      <View style={[styles.tip, { backgroundColor: theme.accentSoft }]}>
+        <AppIcon
+          name="gesture-tap-hold"
+          type="MaterialCommunityIcons"
+          size={20}
+          color={theme.accent}
+        />
+        <AppText
+          style={[styles.tipText, uiStyles.textRight, { color: theme.text }]}
+        >
+          اضغط مطوّلًا على أي كلمة لعرض تفسير آيتها ومعاني كلماتها.
+        </AppText>
+      </View>
+
       <View style={[styles.menu, { backgroundColor: theme.surfaceAlt }]}>
         {ITEMS.map((item, index) => {
           const count = item.action === 'favorites' ? favoriteCount : 0;
+          // Today's wird: "5/21" while reading, a check once it is done.
+          const wird =
+            item.action === 'khatma' && khatmaProgress?.wird
+              ? khatmaProgress
+              : null;
           return (
             <PressableFeedback
               key={item.action}
               scale={false}
               accessibilityRole="button"
               accessibilityLabel={
-                count > 0 ? `${item.label}، ${count}` : item.label
+                wird
+                  ? `${item.label}، ورد اليوم ${
+                      wird.wirdDone
+                        ? 'مكتمل'
+                        : `${wird.wirdRead} من ${wird.wirdPages}`
+                    }`
+                  : count > 0
+                  ? `${item.label}، ${count}`
+                  : item.label
               }
               onPress={() => choose(item.action)}
               style={[
@@ -194,6 +225,25 @@ const ReaderMenuSheet = ({
               >
                 {item.label}
               </AppText>
+              {wird &&
+                (wird.wirdDone ? (
+                  <AppIcon
+                    name="check-circle"
+                    type="MaterialCommunityIcons"
+                    size={20}
+                    color={theme.success}
+                  />
+                ) : (
+                  <Text
+                    style={[
+                      uiStyles.numeric,
+                      styles.detail,
+                      { color: theme.mutedText },
+                    ]}
+                  >
+                    {`${wird.wirdRead}/${wird.wirdPages}`}
+                  </Text>
+                ))}
               {count > 0 && (
                 <View style={[styles.badge, { backgroundColor: theme.accent }]}>
                   <Text
@@ -238,6 +288,15 @@ const styles = StyleSheet.create({
   },
   sectionLabel: { fontSize: TYPE.caption + 1 },
   hint: { fontSize: TYPE.caption, paddingHorizontal: SPACE.xs },
+  tip: {
+    flexDirection: flexDirectionRow,
+    alignItems: 'center',
+    columnGap: SPACE.sm,
+    borderRadius: RADIUS.md,
+    paddingVertical: SPACE.sm,
+    paddingHorizontal: SPACE.md,
+  },
+  tipText: { flex: 1, fontSize: TYPE.caption + 1 },
   menu: { borderRadius: RADIUS.md, overflow: 'hidden' },
   row: {
     flexDirection: flexDirectionRow,
@@ -263,6 +322,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   badgeText: { fontSize: TYPE.caption },
+  detail: { fontSize: TYPE.caption },
 });
 
 export default ReaderMenuSheet;
