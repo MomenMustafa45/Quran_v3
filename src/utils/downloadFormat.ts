@@ -6,7 +6,7 @@ import {
 import type { JobInfo } from '../services/downloads/DownloadEngine';
 import type { DownloadSelection } from '../services/downloads/selection';
 
-type CountForms = {
+export type CountForms = {
   one: string;
   two: string;
   /** 3-10 */

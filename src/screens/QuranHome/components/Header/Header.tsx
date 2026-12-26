@@ -22,6 +22,7 @@ type HeaderProps = {
   showModal: (key: QuranModalTypes) => void;
   onOpenSettings: () => void;
   onOpenFavorites: () => void;
+  onOpenKhatma: () => void;
   isLandscape: boolean;
 };
 
@@ -34,6 +35,7 @@ const Header = ({
   showModal,
   onOpenSettings,
   onOpenFavorites,
+  onOpenKhatma,
   isLandscape,
 }: HeaderProps) => {
   const theme = useAppTheme();
@@ -63,6 +65,8 @@ const Header = ({
       switch (action) {
         case 'favorites':
           return onOpenFavorites();
+        case 'khatma':
+          return onOpenKhatma();
         case 'settings':
           return onOpenSettings();
         case 'suras':
@@ -73,7 +77,7 @@ const Header = ({
           return showModal(QuranModalTypes.Page);
       }
     },
-    [onOpenFavorites, onOpenSettings, showModal],
+    [onOpenFavorites, onOpenKhatma, onOpenSettings, showModal],
   );
 
   const iconColor = theme.text;
