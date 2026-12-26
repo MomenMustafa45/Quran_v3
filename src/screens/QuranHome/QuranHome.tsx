@@ -1,5 +1,5 @@
 import { View, FlatList, I18nManager } from 'react-native';
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { styles } from './styles';
 import QuranPage from './components/QuranPage/QuranPage';
 import useQuranHomeActions from './hooks/useQuranHomeActions';
@@ -14,6 +14,7 @@ import useKhatmaPageTracking from './hooks/useKhatmaPageTracking';
 import { useAppSelector } from '../../store/hooks/storeHooks';
 import { COLORS } from '../../constants/colors';
 import LandScapeBtn from './components/LandScapeBtn/LandScapeBtn';
+import TafsirSheet from './components/TafsirSheet/TafsirSheet';
 import { QURAN_PAGE_IDS } from '../../constants/quranPages';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -108,6 +109,14 @@ const QuranHome = () => {
     navigation.navigate('Favorites');
   }, [navigation]);
 
+  // Long press on a word opens the tafsir of its ayah.
+  const [tafsirAyah, setTafsirAyah] = useState<number | null>(null);
+  const handleAyahLongPress = useCallback((ayahId: number) => {
+    logEvent(analytics, 'tafsir_opened', { ayah_id: ayahId });
+    setTafsirAyah(ayahId);
+  }, []);
+  const closeTafsir = useCallback(() => setTafsirAyah(null), []);
+
   // A page chosen on another screen (Favorites) comes back as a param.
   const jumpTo = route.params?.jumpTo;
   const jumpId = route.params?.jumpId;
@@ -125,9 +134,16 @@ const QuranHome = () => {
         stopCurrentSound={stopCurrentSound}
         isPortrait={isPortrait}
         width={contentWidth}
+        onAyahLongPress={handleAyahLongPress}
       />
     ),
-    [playSound, stopCurrentSound, contentWidth, isPortrait],
+    [
+      playSound,
+      stopCurrentSound,
+      contentWidth,
+      isPortrait,
+      handleAyahLongPress,
+    ],
   );
 
   return (
@@ -201,6 +217,7 @@ const QuranHome = () => {
         onSelectPage={scrollToIndex}
         visible={searchModal}
       />
+      <TafsirSheet ayahId={tafsirAyah} onClose={closeTafsir} />
     </View>
   );
 };

@@ -9,4 +9,5 @@ export const STORAGE_KEYS = {
   LEGACY_FONTS_CLEANED: 'legacyFontsCleaned',
   FAVORITE_PAGES: 'favoritePages',
   KHATMA: 'khatma',
+  TAFSIR_SOURCE: 'tafsirSource',
 };

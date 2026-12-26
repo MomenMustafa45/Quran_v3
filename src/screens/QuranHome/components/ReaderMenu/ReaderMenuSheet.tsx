@@ -159,6 +159,20 @@ const ReaderMenuSheet = ({
         </AppText>
       </View>
 
+      <View style={[styles.tip, { backgroundColor: theme.accentSoft }]}>
+        <AppIcon
+          name="gesture-tap-hold"
+          type="MaterialCommunityIcons"
+          size={20}
+          color={theme.accent}
+        />
+        <AppText
+          style={[styles.tipText, uiStyles.textRight, { color: theme.text }]}
+        >
+          اضغط مطوّلًا على أي كلمة لعرض تفسير آيتها ومعاني كلماتها.
+        </AppText>
+      </View>
+
       <View style={[styles.menu, { backgroundColor: theme.surfaceAlt }]}>
         {ITEMS.map((item, index) => {
           const count = item.action === 'favorites' ? favoriteCount : 0;
@@ -274,6 +288,15 @@ const styles = StyleSheet.create({
   },
   sectionLabel: { fontSize: TYPE.caption + 1 },
   hint: { fontSize: TYPE.caption, paddingHorizontal: SPACE.xs },
+  tip: {
+    flexDirection: flexDirectionRow,
+    alignItems: 'center',
+    columnGap: SPACE.sm,
+    borderRadius: RADIUS.md,
+    paddingVertical: SPACE.sm,
+    paddingHorizontal: SPACE.md,
+  },
+  tipText: { flex: 1, fontSize: TYPE.caption + 1 },
   menu: { borderRadius: RADIUS.md, overflow: 'hidden' },
   row: {
     flexDirection: flexDirectionRow,
