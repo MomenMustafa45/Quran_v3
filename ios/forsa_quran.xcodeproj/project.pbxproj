@@ -7,8 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		027C990C5AE9435643D07ADF /* EvilIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 28BF85FC65535869D2CD55E7 /* EvilIcons.ttf */; };
+		052D5868E8AD4DBD0B93CB1E /* FontAwesome6_Brands.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8F57914C0848812C25FBB003 /* FontAwesome6_Brands.ttf */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		229A754674624D7682D3EA24 /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 51D9498C7AFA4C20A91AF063 /* Colors.xcassets */; };
+		2BE77639BFD8FE1C07345D08 /* MaterialIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F8B070BEB99F47F250943784 /* MaterialIcons.ttf */; };
 		2F6E60932EFDA98E00FB2677 /* 093.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2F6E5E932EFDA98E00FB2677 /* 093.ttf */; };
 		2F6E60942EFDA98E00FB2677 /* 001.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2F6E5E372EFDA98E00FB2677 /* 001.ttf */; };
 		2F6E60952EFDA98E00FB2677 /* 074.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2F6E5E802EFDA98E00FB2677 /* 074.ttf */; };
@@ -616,24 +619,38 @@
 		2F7486862E8BF3F8007FFED9 /* Uthmanic-HAFS.otf in Resources */ = {isa = PBXBuildFile; fileRef = 2F7486852E8BF3F8007FFED9 /* Uthmanic-HAFS.otf */; };
 		2F7486872E8BF3F8007FFED9 /* KSARegular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2F7486842E8BF3F8007FFED9 /* KSARegular.ttf */; };
 		2FC1EAA42E89B8F30014C227 /* GRDBManagerImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FC1EAA32E89B8F30014C227 /* GRDBManagerImpl.swift */; };
+		34A2EA44293BC779B3837C4D /* FontAwesome6_Solid.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6A36A70E0B58C7198DCC9072 /* FontAwesome6_Solid.ttf */; };
+		3C1627F4B686C0E2CF78D05A /* FontAwesome5_Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4B3F2F0282DE540DC4EDBBEC /* FontAwesome5_Regular.ttf */; };
+		405C33A21ED76732084EC032 /* AntDesign.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9DEDC3C6B6A2B35E89BA7397 /* AntDesign.ttf */; };
 		52A76FDA74D941E5A5D7508C /* UthmanTN_v2-0.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E8D3C80761904CB999036D72 /* UthmanTN_v2-0.ttf */; };
 		54C361CF835606043482D789 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9E3E4AB0760E085D54720920 /* FirebaseCore */; };
+		5F60C333E46D99560A6A8E96 /* Ionicons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B0247F18EFD177D23B4733A9 /* Ionicons.ttf */; };
 		632273352F5EB35600431E7C /* quran_arabic2.db in Resources */ = {isa = PBXBuildFile; fileRef = 632273342F5EB35600431E7C /* quran_arabic2.db */; };
 		632A59CD3C0844108DE10D03 /* BootSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AD24E36BB6244C1AA2DFCA3A /* BootSplash.storyboard */; };
 		6372B7282FF50EE0006B0C6B /* GRDBManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 6372B7272FF50EE0006B0C6B /* GRDBManager.mm */; };
 		63E887442FF253FD005F726F /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 63E887432FF253FD005F726F /* GoogleService-Info.plist */; };
+		6F2C5FCD89F3E8E0783ABBE9 /* Entypo.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8F2E9028BB9738888A3E4B69 /* Entypo.ttf */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
+		7D003D44EAD560F36B5FE34F /* Feather.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 59FCF9856CFB0B434EA8DDA9 /* Feather.ttf */; };
+		7E0AB70D8995FFA8FFBF8FEE /* FontAwesome5_Brands.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EFDC83DCE3AF09FE23266376 /* FontAwesome5_Brands.ttf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		969303DD03FF99CE1BE94D70 /* FontAwesome5_Solid.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 04A9EB8B437ADCCC43259AA0 /* FontAwesome5_Solid.ttf */; };
+		97AF79702DCCDF7065F49A3B /* FontAwesome.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 605F3E3B365B9E29D8F33FEC /* FontAwesome.ttf */; };
+		9C3A6D5A129388A1A7BB6CCB /* MaterialCommunityIcons.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0C6D1AC8FF280A50ED2BF445 /* MaterialCommunityIcons.ttf */; };
+		AF5B4A0D44D34F4EC8B31016 /* FontAwesome6_Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3136DD7CCFA210249E68C3C0 /* FontAwesome6_Regular.ttf */; };
 		B7B0E504BDE74461A1AE110E /* UthmanTNB_v2-0.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CB53C3F2F5ED47CFABBD01C3 /* UthmanTNB_v2-0.ttf */; };
 		C9A253A766C32F2C295DA097 /* Pods_forsa_quran.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E7A85D28AEFB6F3C9B9144E5 /* Pods_forsa_quran.framework */; };
 		EA35CED8F3470764DBCC87CB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		04A9EB8B437ADCCC43259AA0 /* FontAwesome5_Solid.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = FontAwesome5_Solid.ttf; sourceTree = "<group>"; };
+		0C6D1AC8FF280A50ED2BF445 /* MaterialCommunityIcons.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = MaterialCommunityIcons.ttf; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* forsa_quran.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = forsa_quran.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = forsa_quran/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = forsa_quran/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = forsa_quran/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		28BF85FC65535869D2CD55E7 /* EvilIcons.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = EvilIcons.ttf; sourceTree = "<group>"; };
 		2F6E5E372EFDA98E00FB2677 /* 001.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = 001.ttf; sourceTree = "<group>"; };
 		2F6E5E382EFDA98E00FB2677 /* 002.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = 002.ttf; sourceTree = "<group>"; };
 		2F6E5E392EFDA98E00FB2677 /* 003.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = 003.ttf; sourceTree = "<group>"; };
@@ -1242,19 +1259,30 @@
 		2F7486852E8BF3F8007FFED9 /* Uthmanic-HAFS.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Uthmanic-HAFS.otf"; sourceTree = "<group>"; };
 		2FC1EAA32E89B8F30014C227 /* GRDBManagerImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GRDBManagerImpl.swift; sourceTree = "<group>"; };
 		2FC1EAA52E89B9430014C227 /* forsa_quran-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "forsa_quran-Bridging-Header.h"; sourceTree = "<group>"; };
+		3136DD7CCFA210249E68C3C0 /* FontAwesome6_Regular.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = FontAwesome6_Regular.ttf; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-forsa_quran.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-forsa_quran.debug.xcconfig"; path = "Target Support Files/Pods-forsa_quran/Pods-forsa_quran.debug.xcconfig"; sourceTree = "<group>"; };
+		4B3F2F0282DE540DC4EDBBEC /* FontAwesome5_Regular.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = FontAwesome5_Regular.ttf; sourceTree = "<group>"; };
 		51D9498C7AFA4C20A91AF063 /* Colors.xcassets */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = folder.assetcatalog; name = Colors.xcassets; path = forsa_quran/Colors.xcassets; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-forsa_quran.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-forsa_quran.release.xcconfig"; path = "Target Support Files/Pods-forsa_quran/Pods-forsa_quran.release.xcconfig"; sourceTree = "<group>"; };
+		59FCF9856CFB0B434EA8DDA9 /* Feather.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = Feather.ttf; sourceTree = "<group>"; };
+		605F3E3B365B9E29D8F33FEC /* FontAwesome.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = FontAwesome.ttf; sourceTree = "<group>"; };
 		632273342F5EB35600431E7C /* quran_arabic2.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = quran_arabic2.db; sourceTree = "<group>"; };
 		6372B7272FF50EE0006B0C6B /* GRDBManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = GRDBManager.mm; sourceTree = "<group>"; };
 		63E887432FF253FD005F726F /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "forsa_quran/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		6A36A70E0B58C7198DCC9072 /* FontAwesome6_Solid.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = FontAwesome6_Solid.ttf; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = forsa_quran/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = forsa_quran/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		8F2E9028BB9738888A3E4B69 /* Entypo.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = Entypo.ttf; sourceTree = "<group>"; };
+		8F57914C0848812C25FBB003 /* FontAwesome6_Brands.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = FontAwesome6_Brands.ttf; sourceTree = "<group>"; };
+		9DEDC3C6B6A2B35E89BA7397 /* AntDesign.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = AntDesign.ttf; sourceTree = "<group>"; };
 		AD24E36BB6244C1AA2DFCA3A /* BootSplash.storyboard */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = BootSplash.storyboard; path = forsa_quran/BootSplash.storyboard; sourceTree = "<group>"; };
+		B0247F18EFD177D23B4733A9 /* Ionicons.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = Ionicons.ttf; sourceTree = "<group>"; };
 		CB53C3F2F5ED47CFABBD01C3 /* UthmanTNB_v2-0.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "UthmanTNB_v2-0.ttf"; path = "../assets/fonts/UthmanTNB_v2-0.ttf"; sourceTree = "<group>"; };
 		E7A85D28AEFB6F3C9B9144E5 /* Pods_forsa_quran.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_forsa_quran.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		E8D3C80761904CB999036D72 /* UthmanTN_v2-0.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "UthmanTN_v2-0.ttf"; path = "../assets/fonts/UthmanTN_v2-0.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		EFDC83DCE3AF09FE23266376 /* FontAwesome5_Brands.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = FontAwesome5_Brands.ttf; sourceTree = "<group>"; };
+		F8B070BEB99F47F250943784 /* MaterialIcons.ttf */ = {isa = PBXFileReference; includeInIndex = 1; path = MaterialIcons.ttf; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1920,6 +1948,28 @@
 			path = res;
 			sourceTree = "<group>";
 		};
+		4D6FB39DE6873C4F97303A6D /* VectorIconFonts */ = {
+			isa = PBXGroup;
+			children = (
+				9DEDC3C6B6A2B35E89BA7397 /* AntDesign.ttf */,
+				8F2E9028BB9738888A3E4B69 /* Entypo.ttf */,
+				28BF85FC65535869D2CD55E7 /* EvilIcons.ttf */,
+				59FCF9856CFB0B434EA8DDA9 /* Feather.ttf */,
+				605F3E3B365B9E29D8F33FEC /* FontAwesome.ttf */,
+				EFDC83DCE3AF09FE23266376 /* FontAwesome5_Brands.ttf */,
+				4B3F2F0282DE540DC4EDBBEC /* FontAwesome5_Regular.ttf */,
+				04A9EB8B437ADCCC43259AA0 /* FontAwesome5_Solid.ttf */,
+				8F57914C0848812C25FBB003 /* FontAwesome6_Brands.ttf */,
+				3136DD7CCFA210249E68C3C0 /* FontAwesome6_Regular.ttf */,
+				6A36A70E0B58C7198DCC9072 /* FontAwesome6_Solid.ttf */,
+				B0247F18EFD177D23B4733A9 /* Ionicons.ttf */,
+				F8B070BEB99F47F250943784 /* MaterialIcons.ttf */,
+				0C6D1AC8FF280A50ED2BF445 /* MaterialCommunityIcons.ttf */,
+			);
+			name = VectorIconFonts;
+			path = "../node_modules/react-native-vector-icons/Fonts";
+			sourceTree = "<group>";
+		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
 			isa = PBXGroup;
 			children = (
@@ -1937,6 +1987,7 @@
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
 				0B9744CE106940F5AABDAEB3 /* Resources */,
+				4D6FB39DE6873C4F97303A6D /* VectorIconFonts */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -2646,6 +2697,20 @@
 				2F7486862E8BF3F8007FFED9 /* Uthmanic-HAFS.otf in Resources */,
 				2F7486872E8BF3F8007FFED9 /* KSARegular.ttf in Resources */,
 				EA35CED8F3470764DBCC87CB /* PrivacyInfo.xcprivacy in Resources */,
+				405C33A21ED76732084EC032 /* AntDesign.ttf in Resources */,
+				6F2C5FCD89F3E8E0783ABBE9 /* Entypo.ttf in Resources */,
+				027C990C5AE9435643D07ADF /* EvilIcons.ttf in Resources */,
+				7D003D44EAD560F36B5FE34F /* Feather.ttf in Resources */,
+				97AF79702DCCDF7065F49A3B /* FontAwesome.ttf in Resources */,
+				7E0AB70D8995FFA8FFBF8FEE /* FontAwesome5_Brands.ttf in Resources */,
+				3C1627F4B686C0E2CF78D05A /* FontAwesome5_Regular.ttf in Resources */,
+				969303DD03FF99CE1BE94D70 /* FontAwesome5_Solid.ttf in Resources */,
+				052D5868E8AD4DBD0B93CB1E /* FontAwesome6_Brands.ttf in Resources */,
+				AF5B4A0D44D34F4EC8B31016 /* FontAwesome6_Regular.ttf in Resources */,
+				34A2EA44293BC779B3837C4D /* FontAwesome6_Solid.ttf in Resources */,
+				5F60C333E46D99560A6A8E96 /* Ionicons.ttf in Resources */,
+				2BE77639BFD8FE1C07345D08 /* MaterialIcons.ttf in Resources */,
+				9C3A6D5A129388A1A7BB6CCB /* MaterialCommunityIcons.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
