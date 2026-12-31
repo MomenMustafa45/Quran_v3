@@ -2198,7 +2198,7 @@ PODS:
     - React-perflogger (= 0.89.1)
     - ReactNativeDependencies
   - ReactNativeDependencies (0.89.1)
-  - ReactNativeFs (2.41.0):
+  - ReactNativeFs (2.42.0):
     - hermes-engine
     - RCTRequired
     - RCTTypeSafety
@@ -3075,7 +3075,7 @@ SPEC CHECKSUMS:
   ReactCodegen: b2b01e14a630727e6bbd7e9c5d41ec012d178e96
   ReactCommon: 08a74d480097e3f7e21006b77f4c6d37b1f73e57
   ReactNativeDependencies: 890532ff89b1599792ad71429ec6a2b4f47a5907
-  ReactNativeFs: 2a606563147c00cdf682f0c427c4a14f65bb0c38
+  ReactNativeFs: 2612aaf9119a841c828a05e9bbe29dfb60b3a0de
   RestartNewArch: 68255be960bfe01dbad8566c42b86b066bb29297
   RNBootSplash: 3124345c63b95e0bc828744b592d9f412d853cc0
   RNFBAnalytics: 767c6bbd43e9d5d585c83fa6bbc45d6250d898e8
