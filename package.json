@@ -11,7 +11,7 @@
     "ios:clear-prebuild-caches": "rm -rf $HOME/Library/Caches/ReactNative"
   },
   "dependencies": {
-    "@dr.pogodin/react-native-fs": "^2.41.0",
+    "@dr.pogodin/react-native-fs": "^2.42.0",
     "@react-native-community/slider": "^5.2.2",
     "@react-native-firebase/analytics": "^27.2.0",
     "@react-native-firebase/app": "^27.2.0",
