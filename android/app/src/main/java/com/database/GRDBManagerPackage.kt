@@ -7,10 +7,15 @@ import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.module.model.ReactModuleInfo
 import com.facebook.react.module.model.ReactModuleInfoProvider
 
+// Also provides KeepAwake: both are app-local TurboModules from specs/.
 class GRDBManagerPackage : BaseReactPackage() {
 
     override fun getModule(name: String, reactContext: ReactApplicationContext): NativeModule? {
-        return if (name == GRDBManagerModule.NAME) GRDBManagerModule(reactContext) else null
+        return when (name) {
+            GRDBManagerModule.NAME -> GRDBManagerModule(reactContext)
+            KeepAwakeModule.NAME -> KeepAwakeModule(reactContext)
+            else -> null
+        }
     }
 
     override fun getReactModuleInfoProvider(): ReactModuleInfoProvider {
@@ -22,6 +27,15 @@ class GRDBManagerPackage : BaseReactPackage() {
                     false, // canOverrideExistingModule
                     false, // needsEagerInit
                     true,  // hasConstants
+                    false, // isCxxModule
+                    true   // isTurboModule
+                ),
+                KeepAwakeModule.NAME to ReactModuleInfo(
+                    KeepAwakeModule.NAME,
+                    KeepAwakeModule.NAME,
+                    false, // canOverrideExistingModule
+                    false, // needsEagerInit
+                    false, // hasConstants
                     false, // isCxxModule
                     true   // isTurboModule
                 )

@@ -15,4 +15,12 @@ export const COLORS = {
   // Completed downloads. Also always paired with an icon or text.
   success: '#4C7A4E',
   successOnDark: '#9BC59A',
+  // Sepia / paper theme: warm paper and brown ink.
+  sepiaPaper: '#F3E9D2',
+  sepiaHeader: '#E8D8B8',
+  sepiaSurface: '#FAF3E2',
+  sepiaInk: '#3B2E1E',
+  sepiaMuted: '#6A5538',
+  sepiaBorder: '#DCC9A4',
+  sepiaAccent: '#8F6326',
 };

@@ -9,7 +9,7 @@ import {
   PageAppearance,
 } from '../../../../utils/buildPageHTML';
 import useQuranPageActions from '../../hooks/useQuranPageActions';
-import { COLORS } from '../../../../constants/colors';
+import { useAppTheme } from '../../../../constants/theme';
 import { styles } from './styles';
 import { View } from 'react-native';
 import {
@@ -57,12 +57,13 @@ const QuranPage = ({
     stopCurrentSound,
   });
   const wordFontSize = useAppSelector(state => state.page.wordFontSize);
-  const isDarkMode = useAppSelector(state => state.page.isDarkMode);
+  const theme = useAppTheme();
+  const textColor = theme.readerText;
   const dispatch = useAppDispatch();
 
   const appearance = useMemo<PageAppearance>(
-    () => ({ wordFontSize, isDarkMode, isPortrait }),
-    [wordFontSize, isDarkMode, isPortrait],
+    () => ({ wordFontSize, textColor, isPortrait }),
+    [wordFontSize, textColor, isPortrait],
   );
   // Latest appearance for async callbacks (page load, WebView onLoadEnd).
   const appearanceRef = useRef(appearance);
@@ -178,7 +179,7 @@ const QuranPage = ({
           source={{ html: htmlContent }}
           style={[
             styles.webview,
-            { backgroundColor: isDarkMode ? COLORS.dark : COLORS.whiteGray },
+            { backgroundColor: theme.readerBackground },
           ]}
           onMessage={handleWebViewMessage}
           onLoadEnd={handleLoadEnd}

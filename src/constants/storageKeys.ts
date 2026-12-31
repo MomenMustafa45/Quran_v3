@@ -5,7 +5,11 @@ export const STORAGE_KEYS = {
   LISTEN_WORD_BG_COLOR: 'listenWordBGColor',
   DOWNLOADED_PAGES: 'downloadedPages',
   WORD_FONT_SIZE: 'wordFontSize',
+  /** Old boolean theme setting, read once to carry it over to THEME_MODE. */
   IS_DARK_MODE: 'isDarkMode',
+  THEME_MODE: 'themeMode',
+  NIGHT_THEME: 'nightTheme',
+  KEEP_AWAKE: 'keepAwake',
   LEGACY_FONTS_CLEANED: 'legacyFontsCleaned',
   FAVORITE_PAGES: 'favoritePages',
   KHATMA: 'khatma',

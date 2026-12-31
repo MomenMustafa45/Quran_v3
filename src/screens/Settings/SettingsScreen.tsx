@@ -22,10 +22,19 @@ import { cardElevation, uiStyles } from '../../constants/uiTokens';
 import { STORAGE_KEYS } from '../../constants/storageKeys';
 import { setItem } from '../../../storage';
 import {
-  setIsDarkMode,
+  setKeepAwake,
+  setNightTheme,
   setSoundColors,
+  setThemeMode,
   setWordFontSize,
 } from '../../store/slices/pageSlice';
+import {
+  DAY_START_HOUR,
+  NIGHT_START_HOUR,
+  NightTheme,
+  ThemeMode,
+} from '../../constants/themeMode';
+import SegmentedControl from '../../components/SegmentedControl/SegmentedControl';
 import { useAppDispatch, useAppSelector } from '../../store/hooks/storeHooks';
 import { PAGE_COUNT } from '../../audio/quranAudioIndex';
 import {
@@ -105,31 +114,113 @@ const Divider = () => {
 // ---------------------------------------------------------------------------
 // المظهر
 
-const DarkModeRow = () => {
+const THEME_SEGMENTS: ReadonlyArray<{ key: ThemeMode; label: string }> = [
+  { key: 'light', label: 'فاتح' },
+  { key: 'sepia', label: 'ورقي' },
+  { key: 'dark', label: 'داكن' },
+  { key: 'auto', label: 'تلقائي' },
+];
+
+const NIGHT_THEME_SEGMENTS: ReadonlyArray<{ key: NightTheme; label: string }> =
+  [
+    { key: 'dark', label: 'داكن' },
+    { key: 'sepia', label: 'ورقي' },
+  ];
+
+const THEME_ICONS: Record<ThemeMode, string> = {
+  light: 'white-balance-sunny',
+  sepia: 'book-open-page-variant-outline',
+  dark: 'weather-night',
+  auto: 'theme-light-dark',
+};
+
+const THEME_CAPTIONS: Record<ThemeMode, string> = {
+  light: 'ألوان فاتحة للقراءة نهارًا',
+  sepia: 'لون الورق الدافئ، أخف على العين',
+  dark: 'ألوان داكنة مريحة للعين',
+  auto: `فاتح نهارًا، ويتغيّر ليلًا من ${NIGHT_START_HOUR}:00 حتى ${DAY_START_HOUR}:00`,
+};
+
+const ThemeControl = () => {
   const theme = useAppTheme();
   const dispatch = useAppDispatch();
-  const isDarkMode = useAppSelector(state => state.page.isDarkMode);
+  const themeMode = useAppSelector(state => state.page.themeMode);
+  const nightTheme = useAppSelector(state => state.page.nightTheme);
 
-  const setDarkMode = (value: boolean) => {
-    setItem(STORAGE_KEYS.IS_DARK_MODE, value);
-    dispatch(setIsDarkMode(value));
+  const changeThemeMode = (value: ThemeMode) => {
+    setItem(STORAGE_KEYS.THEME_MODE, value);
+    dispatch(setThemeMode(value));
+  };
+  const changeNightTheme = (value: NightTheme) => {
+    setItem(STORAGE_KEYS.NIGHT_THEME, value);
+    dispatch(setNightTheme(value));
+  };
+
+  return (
+    <View style={styles.card}>
+      <View style={[styles.row, styles.gapMd]}>
+        <RowIcon name={THEME_ICONS[themeMode]} />
+        <View style={styles.rowText}>
+          <AppText style={[styles.label, { color: theme.text }]}>
+            المظهر
+          </AppText>
+          <AppText style={[styles.caption, { color: theme.mutedText }]}>
+            {THEME_CAPTIONS[themeMode]}
+          </AppText>
+        </View>
+      </View>
+      <SegmentedControl
+        accessibilityLabel="المظهر"
+        segments={THEME_SEGMENTS}
+        value={themeMode}
+        onChange={changeThemeMode}
+        background={theme.surfaceAlt}
+      />
+      {themeMode === 'auto' && (
+        <View style={styles.swatchBlock}>
+          <AppText style={[styles.caption, { color: theme.text }]}>
+            مظهر الليل
+          </AppText>
+          <SegmentedControl
+            accessibilityLabel="مظهر الليل"
+            segments={NIGHT_THEME_SEGMENTS}
+            value={nightTheme}
+            onChange={changeNightTheme}
+            background={theme.surfaceAlt}
+          />
+        </View>
+      )}
+    </View>
+  );
+};
+
+const KeepAwakeRow = () => {
+  const theme = useAppTheme();
+  const dispatch = useAppDispatch();
+  const keepAwake = useAppSelector(state => state.page.keepAwake);
+
+  const changeKeepAwake = (value: boolean) => {
+    setItem(STORAGE_KEYS.KEEP_AWAKE, value);
+    dispatch(setKeepAwake(value));
   };
 
   return (
     <View style={[styles.row, styles.gapMd]}>
-      <RowIcon name={isDarkMode ? 'weather-night' : 'white-balance-sunny'} />
+      <RowIcon name={keepAwake ? 'cellphone-screenshot' : 'cellphone-off'} />
       <View style={styles.rowText}>
         <AppText style={[styles.label, { color: theme.text }]}>
-          الوضع الليلي
+          إبقاء الشاشة مضاءة
         </AppText>
         <AppText style={[styles.caption, { color: theme.mutedText }]}>
-          {isDarkMode ? 'مفعّل: ألوان داكنة مريحة للعين' : 'غير مفعّل'}
+          {keepAwake
+            ? 'لا تنطفئ الشاشة أثناء القراءة'
+            : 'تنطفئ الشاشة كالمعتاد'}
         </AppText>
       </View>
       <Switch
-        accessibilityLabel="الوضع الليلي"
-        value={isDarkMode}
-        onValueChange={setDarkMode}
+        accessibilityLabel="إبقاء الشاشة مضاءة أثناء القراءة"
+        value={keepAwake}
+        onValueChange={changeKeepAwake}
         thumbColor={theme.isDark ? theme.accent : theme.surface}
         ios_backgroundColor={theme.track}
         trackColor={{ false: theme.track, true: theme.accent }}
@@ -455,7 +546,9 @@ const SettingsScreen = () => {
       >
         <Section icon="palette-outline" title="المظهر">
           <SurfaceCard style={styles.card}>
-            <DarkModeRow />
+            <ThemeControl />
+            <Divider />
+            <KeepAwakeRow />
             <Divider />
             <WordSizeControl />
           </SurfaceCard>

@@ -2,6 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { I18nManager } from 'react-native';
 import { COLORS } from '../../constants/colors';
+import { NightTheme, ThemeMode, isNightAt } from '../../constants/themeMode';
 
 export type SoundType = 'word' | 'ayah' | 'page';
 
@@ -17,7 +18,13 @@ export interface PageState {
   soundType: SoundType;
   soundColors: SoundColorsType;
   wordFontSize: number;
-  isDarkMode: boolean;
+  themeMode: ThemeMode;
+  /** The palette the Automatic theme uses at night. */
+  nightTheme: NightTheme;
+  /** Local time of day, kept current by useDayNightClock. */
+  isNight: boolean;
+  /** Keep the screen on while the reader is focused. */
+  keepAwake: boolean;
   /** Words to flash once the page they are on has loaded (from search). */
   searchHighlight: SearchHighlight | null;
 }
@@ -35,7 +42,10 @@ const initialState: PageState = {
     wordBgColor: COLORS.goldAccent,
   },
   wordFontSize: 5.3,
-  isDarkMode: false,
+  themeMode: 'light',
+  nightTheme: 'dark',
+  isNight: isNightAt(new Date()),
+  keepAwake: true,
   searchHighlight: null,
 };
 
@@ -58,8 +68,17 @@ export const pageSlice = createSlice({
     setWordFontSize: (state, action: PayloadAction<number>) => {
       state.wordFontSize = action.payload;
     },
-    setIsDarkMode: (state, action: PayloadAction<boolean>) => {
-      state.isDarkMode = action.payload;
+    setThemeMode: (state, action: PayloadAction<ThemeMode>) => {
+      state.themeMode = action.payload;
+    },
+    setNightTheme: (state, action: PayloadAction<NightTheme>) => {
+      state.nightTheme = action.payload;
+    },
+    setIsNight: (state, action: PayloadAction<boolean>) => {
+      state.isNight = action.payload;
+    },
+    setKeepAwake: (state, action: PayloadAction<boolean>) => {
+      state.keepAwake = action.payload;
     },
     setSearchHighlight: (
       state,
@@ -75,7 +94,10 @@ export const {
   setSoundType,
   setSoundColors,
   setWordFontSize,
-  setIsDarkMode,
+  setThemeMode,
+  setNightTheme,
+  setIsNight,
+  setKeepAwake,
   setSearchHighlight,
 } = pageSlice.actions;
 

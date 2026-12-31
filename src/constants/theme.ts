@@ -1,8 +1,12 @@
 import { COLORS } from './colors';
 import { useAppSelector } from '../store/hooks/storeHooks';
+import type { RootState } from '../store/store';
+import { ThemeName, resolveThemeName } from './themeMode';
 
 /** Semantic colors for app screens (not the Quran page), from COLORS. */
 export type AppTheme = {
+  name: ThemeName;
+  /** Light content on a dark background (status bar, shadows). */
   isDark: boolean;
   background: string;
   header: string;
@@ -48,6 +52,7 @@ export function withAlpha(hex: string, alpha: number): string {
 }
 
 const light: AppTheme = {
+  name: 'light',
   isDark: false,
   background: COLORS.whiteGray,
   header: COLORS.backgroundBeige,
@@ -72,6 +77,7 @@ const light: AppTheme = {
 };
 
 const dark: AppTheme = {
+  name: 'dark',
   isDark: true,
   background: COLORS.dark,
   header: COLORS.calligraphyBlack,
@@ -95,7 +101,41 @@ const dark: AppTheme = {
   readerText: COLORS.whiteGray,
 };
 
-export const getAppTheme = (isDarkMode: boolean) => (isDarkMode ? dark : light);
+/** Warm paper with brown ink: softer than light, brighter than dark. */
+const sepia: AppTheme = {
+  name: 'sepia',
+  isDark: false,
+  background: COLORS.sepiaPaper,
+  header: COLORS.sepiaHeader,
+  surface: COLORS.sepiaSurface,
+  surfaceAlt: COLORS.sepiaHeader,
+  text: COLORS.sepiaInk,
+  mutedText: COLORS.sepiaMuted,
+  accent: COLORS.sepiaAccent,
+  onAccent: COLORS.white,
+  accentSoft: withAlpha(COLORS.sepiaAccent, 0.16),
+  border: COLORS.sepiaBorder,
+  track: COLORS.sepiaBorder,
+  danger: COLORS.danger,
+  onDanger: COLORS.white,
+  dangerSoft: withAlpha(COLORS.danger, 0.12),
+  success: COLORS.success,
+  successSoft: withAlpha(COLORS.success, 0.14),
+  backdrop: withAlpha(COLORS.sepiaInk, 0.45),
+  shadow: COLORS.sepiaInk,
+  readerBackground: COLORS.sepiaPaper,
+  readerText: COLORS.sepiaInk,
+};
 
-export const useAppTheme = () =>
-  getAppTheme(useAppSelector(state => state.page.isDarkMode));
+const THEMES: Record<ThemeName, AppTheme> = { light, sepia, dark };
+
+export const getAppTheme = (name: ThemeName) => THEMES[name];
+
+export const selectThemeName = (state: RootState): ThemeName =>
+  resolveThemeName(
+    state.page.themeMode,
+    state.page.nightTheme,
+    state.page.isNight,
+  );
+
+export const useAppTheme = () => getAppTheme(useAppSelector(selectThemeName));

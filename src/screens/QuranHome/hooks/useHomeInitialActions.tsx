@@ -6,10 +6,13 @@ import {
   getStringItem,
 } from '../../../../storage';
 import {
-  setIsDarkMode,
+  setKeepAwake,
+  setNightTheme,
   setSoundColors,
+  setThemeMode,
   setWordFontSize,
 } from '../../../store/slices/pageSlice';
+import { parseSavedTheme } from '../../../constants/themeMode';
 import { useAppDispatch } from '../../../store/hooks/storeHooks';
 import { QuranSuraType } from '../../../database/types/quranSuras';
 import { QuranJuzType } from '../../../database/types/qraunJuz';
@@ -39,12 +42,19 @@ const useHomeInitialActions = ({
   const getSavedPageSettings = useCallback(() => {
     // Font size is written as a string ("16.0") by the Settings screen.
     const fontSizeWord = Number(getStringItem(STORAGE_KEYS.WORD_FONT_SIZE));
-    const isDarkMode = getBooleanItem(STORAGE_KEYS.IS_DARK_MODE);
     if (Number.isFinite(fontSizeWord) && fontSizeWord > 0) {
       dispatch(setWordFontSize(fontSizeWord));
     }
-    if (isDarkMode !== undefined) {
-      dispatch(setIsDarkMode(isDarkMode));
+    const { themeMode, nightTheme } = parseSavedTheme({
+      themeMode: getStringItem(STORAGE_KEYS.THEME_MODE),
+      legacyIsDarkMode: getBooleanItem(STORAGE_KEYS.IS_DARK_MODE),
+      nightTheme: getStringItem(STORAGE_KEYS.NIGHT_THEME),
+    });
+    dispatch(setThemeMode(themeMode));
+    dispatch(setNightTheme(nightTheme));
+    const keepAwake = getBooleanItem(STORAGE_KEYS.KEEP_AWAKE);
+    if (keepAwake !== undefined) {
+      dispatch(setKeepAwake(keepAwake));
     }
     // Highlight colors chosen in Settings (saved by AppColorPick). This used
     // to run when the always-mounted SettingsModal mounted; Settings is now a

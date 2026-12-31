@@ -7,7 +7,7 @@ It ships as one PR into `main`. Update the status here when a milestone starts o
 | #   | Milestone                       | Branch                 | Status  |
 | --- | ------------------------------- | ---------------------- | ------- |
 | M1  | Focus mode                      | `feat/focus-mode`      | Planned |
-| M2  | Reading comfort (themes, awake) | `feat/reading-comfort` | Planned |
+| M2  | Reading comfort (themes, awake) | `feat/reading-comfort` | In progress |
 | M3  | Better search                   | `feat/better-search`   | Planned |
 | M4  | More reciters                   | `feat/reciters`        | Planned |
 | M5  | Friday Al-Kahf reminder         | `feat/kahf-reminder`   | Planned |

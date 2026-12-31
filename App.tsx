@@ -13,14 +13,16 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { useEffect } from 'react';
 import { initReviewPrompt } from './src/utils/reviewPrompt';
 import { useAppTheme } from './src/constants/theme';
+import useDayNightClock from './src/hooks/useDayNightClock';
 
 /**
- * The status bar follows the app's own dark mode (not the phone's), and the
+ * The status bar follows the app's own theme (not the phone's), and the
  * area behind it takes the header color so it reads as part of the header.
  * The bottom inset takes the screen background.
  */
 function AppShell() {
   const theme = useAppTheme();
+  useDayNightClock();
 
   return (
     <SafeAreaView

@@ -156,17 +156,18 @@ export const flashSearchWordsScript = (wordIds: number[]): string =>
  */
 export type PageAppearance = {
   wordFontSize: number;
-  isDarkMode: boolean;
+  /** Ink color of the theme in use (AppTheme.readerText). */
+  textColor: string;
   isPortrait: boolean;
 };
 
 const getAppearanceVars = ({
   wordFontSize,
-  isDarkMode,
+  textColor,
   isPortrait,
 }: PageAppearance): Record<string, string> => ({
   '--word-font-size': `${wordFontSize}vw`,
-  '--text-color': isDarkMode ? COLORS.whiteGray : COLORS.dark,
+  '--text-color': textColor,
   '--line-height': isPortrait ? '6.5vh' : '8.5vw',
   '--title-height': isPortrait ? '6.5vh' : '6.5vw',
   '--title-margin': isPortrait ? '0' : '40px',

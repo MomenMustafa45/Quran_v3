@@ -11,8 +11,8 @@ import JuzModal from '../../components/modals/JuzModal/JuzModal';
 import SearchModal from '../../components/modals/SearchModal/SearchModal';
 import useHomeInitialActions from './hooks/useHomeInitialActions';
 import useKhatmaPageTracking from './hooks/useKhatmaPageTracking';
-import { useAppSelector } from '../../store/hooks/storeHooks';
-import { COLORS } from '../../constants/colors';
+import { useAppTheme } from '../../constants/theme';
+import useReaderKeepAwake from './hooks/useReaderKeepAwake';
 import LandScapeBtn from './components/LandScapeBtn/LandScapeBtn';
 import TafsirSheet from './components/TafsirSheet/TafsirSheet';
 import { QURAN_PAGE_IDS } from '../../constants/quranPages';
@@ -31,7 +31,8 @@ const analytics = getAnalytics();
 const crashlytics = getCrashlytics();
 
 const QuranHome = () => {
-  const isDarkMode = useAppSelector(state => state.page.isDarkMode);
+  const theme = useAppTheme();
+  useReaderKeepAwake();
   const navigation =
     useNavigation<NativeStackNavigationProp<AppStackParamList>>();
   const route = useRoute<RouteProp<AppStackParamList, 'QuranHome'>>();
@@ -150,7 +151,7 @@ const QuranHome = () => {
     <View
       style={[
         styles.pageParent,
-        { backgroundColor: isDarkMode ? COLORS.dark : COLORS.whiteGray },
+        { backgroundColor: theme.readerBackground },
       ]}
     >
       <Header

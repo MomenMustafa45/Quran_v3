@@ -621,6 +621,7 @@
 		632273352F5EB35600431E7C /* quran_arabic2.db in Resources */ = {isa = PBXBuildFile; fileRef = 632273342F5EB35600431E7C /* quran_arabic2.db */; };
 		632A59CD3C0844108DE10D03 /* BootSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AD24E36BB6244C1AA2DFCA3A /* BootSplash.storyboard */; };
 		6372B7282FF50EE0006B0C6B /* GRDBManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = 6372B7272FF50EE0006B0C6B /* GRDBManager.mm */; };
+		6372B7292FF50EE0006B0C6B /* KeepAwake.mm in Sources */ = {isa = PBXBuildFile; fileRef = 6372B72A2FF50EE0006B0C6B /* KeepAwake.mm */; };
 		63E887442FF253FD005F726F /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 63E887432FF253FD005F726F /* GoogleService-Info.plist */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
@@ -1247,6 +1248,7 @@
 		5709B34CF0A7D63546082F79 /* Pods-forsa_quran.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-forsa_quran.release.xcconfig"; path = "Target Support Files/Pods-forsa_quran/Pods-forsa_quran.release.xcconfig"; sourceTree = "<group>"; };
 		632273342F5EB35600431E7C /* quran_arabic2.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = quran_arabic2.db; sourceTree = "<group>"; };
 		6372B7272FF50EE0006B0C6B /* GRDBManager.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = GRDBManager.mm; sourceTree = "<group>"; };
+		6372B72A2FF50EE0006B0C6B /* KeepAwake.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = KeepAwake.mm; sourceTree = "<group>"; };
 		63E887432FF253FD005F726F /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "forsa_quran/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = forsa_quran/AppDelegate.swift; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = forsa_quran/LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -1899,6 +1901,7 @@
 				2FC1EAA32E89B8F30014C227 /* GRDBManagerImpl.swift */,
 				2FC1EAA52E89B9430014C227 /* forsa_quran-Bridging-Header.h */,
 				6372B7272FF50EE0006B0C6B /* GRDBManager.mm */,
+				6372B72A2FF50EE0006B0C6B /* KeepAwake.mm */,
 			);
 			name = forsa_quran;
 			sourceTree = "<group>";
@@ -2816,6 +2819,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				6372B7282FF50EE0006B0C6B /* GRDBManager.mm in Sources */,
+				6372B7292FF50EE0006B0C6B /* KeepAwake.mm in Sources */,
 				2FC1EAA42E89B8F30014C227 /* GRDBManagerImpl.swift in Sources */,
 				761780ED2CA45674006654EE /* AppDelegate.swift in Sources */,
 			);
